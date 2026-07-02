@@ -5,8 +5,10 @@
 package view;
 
 import model.*;
-import controller.Verificadores;
+import controller.*;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
@@ -92,7 +94,7 @@ public class CadastroEvento extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
         jLabel1.setText("Dados do Evento");
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/calendar (1).png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/img/CalendarIcon.png"))); // NOI18N
         jLabel2.setText("jLabel2");
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
@@ -121,7 +123,7 @@ public class CadastroEvento extends javax.swing.JFrame {
                         .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(131, 131, 131)
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(77, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -183,7 +185,7 @@ public class CadastroEvento extends javax.swing.JFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(69, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -300,10 +302,8 @@ public class CadastroEvento extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
             .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -353,27 +353,31 @@ public class CadastroEvento extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextFieldValorArrecadadoActionPerformed
 
     private void jButtonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarActionPerformed
-        // TODO add your handling code here:
+        this.dispose();
     }//GEN-LAST:event_jButtonCancelarActionPerformed
 
     private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
         String nomeEvento, descricao;
         double valorInvestido, valorArrecadado;
         Estudante responsavel;
+        LocalDate dataAtual = ZonedDateTime.now(ZoneId.of("America/Sao_Paulo")).toLocalDate();
         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         this.id++;
         
-        if (Verificadores.verificadorDataFormato(jTextFieldData.getText())) {
-            LocalDate data = LocalDate.parse(jTextFieldData.getText(), formatoData);
-        } //else aviso
-        //falta verificador de outros componentes e verificador se a data é válida
         nomeEvento=jTextFieldNomeEvento.getText();
         responsavel=(Estudante)jComboBoxResponsavel.getSelectedItem();
         descricao=jTextAreaDescricao.getText();
         valorInvestido=Double.parseDouble(jTextFieldValorInvestido.getText());
         valorArrecadado=Double.parseDouble(jTextFieldValorArrecadado.getText());
         
-        Evento evento = new Evento(nomeEvento, descricao, valorInvestido, responsavel, id);
+        if (Verificadores.verificadorDataFormato(jTextFieldData.getText())) {
+            LocalDate data = LocalDate.parse(jTextFieldData.getText(), formatoData);
+            if (data.isBefore(dataAtual) || data.isEqual(dataAtual)){
+                if (descricao.length()<=300){
+                    Evento evento = new Evento(nomeEvento, descricao, valorInvestido, responsavel, id);
+                } else Avisos.avisoDescricaoCaracteres();;
+            } else Avisos.avisoDataInvalida();
+        } else Avisos.avisoDataInvalida();
     }//GEN-LAST:event_jButtonSalvarActionPerformed
 
     /**
