@@ -1,0 +1,23 @@
+# --- Compilação e Artefatos (Java) ---
+build/
+dist/
+target/
+out/
+*.class
+*.jar
+*.war
+
+# --- Configurações do NetBeans ---
+nbproject/private/
+nbproject/
+nb-configuration.xml
+catalog.xml
+
+# --- Configurações do IntelliJ ---
+.idea/
+*.iml
+*.iws
+
+# --- Sistema Operacional ---
+.DS_Store
+Thumbs.db
