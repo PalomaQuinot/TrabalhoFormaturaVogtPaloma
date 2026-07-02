@@ -12,13 +12,15 @@ public class Evento {
     private String nome, descricao;
     private double investido, arrecadado;
     private Estudante estudante;
+    private int id;
 
 
-    public Evento(String nome, String descricao, double investido, Estudante estudante) {
+    public Evento(String nome, String descricao, double investido, Estudante estudante, int id) {
         this.nome = nome;
         this.descricao = descricao;
         this.investido = investido;
         this.estudante = estudante;
+        this.id=id;
     }
     
     @Override
