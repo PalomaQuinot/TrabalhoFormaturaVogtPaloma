@@ -16,8 +16,9 @@ import java.time.format.DateTimeFormatter;
  * @author aluno
  */
 public class CadastroEvento extends javax.swing.JFrame {
-    private int id=0;
-    
+
+    private int id = 0;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroEvento.class.getName());
 
     /**
@@ -164,7 +165,7 @@ public class CadastroEvento extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         jComboBoxResponsavel.setBackground(new java.awt.Color(40, 40, 40));
-        jComboBoxResponsavel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBoxResponsavel.setSelectedIndex(-1);
         jComboBoxResponsavel.addActionListener(this::jComboBoxResponsavelActionPerformed);
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
@@ -363,21 +364,39 @@ public class CadastroEvento extends javax.swing.JFrame {
         LocalDate dataAtual = ZonedDateTime.now(ZoneId.of("America/Sao_Paulo")).toLocalDate();
         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         this.id++;
-        
-        nomeEvento=jTextFieldNomeEvento.getText();
-        responsavel=(Estudante)jComboBoxResponsavel.getSelectedItem();
-        descricao=jTextAreaDescricao.getText();
-        valorInvestido=Double.parseDouble(jTextFieldValorInvestido.getText());
-        valorArrecadado=Double.parseDouble(jTextFieldValorArrecadado.getText());
-        
+
+        nomeEvento = jTextFieldNomeEvento.getText();
+        //responsavel = (Estudante) jComboBoxResponsavel.getSelectedItem();
+        responsavel = new Estudante("Rafael", "abc", "abc", "abc", "abc");
+        descricao = jTextAreaDescricao.getText();
+        valorInvestido = Conversores.conversorDinheiro(jTextFieldValorInvestido.getText());
+        valorArrecadado = Conversores.conversorDinheiro(jTextFieldValorArrecadado.getText());
+
         if (Verificadores.verificadorDataFormato(jTextFieldData.getText())) {
             LocalDate data = LocalDate.parse(jTextFieldData.getText(), formatoData);
-            if (data.isBefore(dataAtual) || data.isEqual(dataAtual)){
-                if (descricao.length()<=300){
-                    Evento evento = new Evento(nomeEvento, descricao, valorInvestido, responsavel, id);
-                } else Avisos.avisoDescricaoCaracteres();;
-            } else Avisos.avisoDataInvalida();
-        } else Avisos.avisoDataInvalida();
+            if (data.isBefore(dataAtual) || data.isEqual(dataAtual)) {
+                if (valorInvestido == -1.0 || valorArrecadado == -1.0) {
+                    Avisos.avisoValorInvalido();
+                }else if (valorInvestido == -2.0 || valorArrecadado == -2.0) {
+                    Avisos.avisoValorNegativo();
+                } else {
+                    if (descricao.length() <= 300 && descricao.length() > 0) {
+                        if (nomeEvento.length() <= 50 && nomeEvento.length() > 0) {
+                            Evento evento = new Evento(nomeEvento, descricao, valorInvestido, responsavel, id);
+                            System.out.println(evento.toString());
+                        } else {
+                            Avisos.avisoNomeEventoCaracteres();
+                        }
+                    } else {
+                        Avisos.avisoDescricaoCaracteres();
+                    }
+                }
+
+            } else {
+                Avisos.avisoDataInvalida();
+            }
+        } else
+            Avisos.avisoDataInvalida();
     }//GEN-LAST:event_jButtonSalvarActionPerformed
 
     /**

@@ -19,6 +19,11 @@ public class Estudante {
         this.telefone = telefone;
     }
 
+    public String getNome() {
+        return nome;
+    }
+    
+
     @Override
     public String toString() {
         return "Estudante{" + "nome=" + nome + ", cpf=" + cpf + ", turma=" + turma + ", email=" + email + ", telefone=" + telefone + '}';

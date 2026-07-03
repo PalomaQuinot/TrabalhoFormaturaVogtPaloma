@@ -25,6 +25,6 @@ public class Evento {
     
     @Override
     public String toString() {
-        return "Evento{" + "nome=" + nome + ", descricao=" + descricao + ", investido=" + investido + ", arrecadado=" + arrecadado + ", estudante=" + estudante + '}';
+        return "Evento{" + "nome=" + nome + ", descricao=" + descricao + ", investido=" + investido + ", arrecadado=" + arrecadado + ", estudante=" + estudante.getNome() + '}';
     }
 }
