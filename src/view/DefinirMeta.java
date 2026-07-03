@@ -5,6 +5,7 @@
 package view;
 
 import model.Meta;
+import controller.*;
 
 /**
  *
@@ -122,8 +123,15 @@ public class DefinirMeta extends javax.swing.JFrame {
 
     private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
         double meta;
-        meta = Double.parseDouble(jTextFieldValorMeta.getText());
-        Meta metaTurma = new Meta(meta);
+        meta = Conversores.conversorDinheiro(jTextFieldValorMeta.getText());
+        if (meta == -1.0) {
+            Avisos.avisoValorInvalido();
+        } else if (meta == -2.0) {
+            Avisos.avisoValorNegativo();
+        } else {
+            Meta metaTurma = new Meta(meta);
+            System.out.println(metaTurma.toString());
+        }
     }//GEN-LAST:event_jButtonSalvarActionPerformed
 
     private void jButtonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarActionPerformed
