@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controller;
 
 import java.util.InputMismatchException;
@@ -71,24 +67,24 @@ public class Verificadores {
     }
 
     public static boolean verificadorEmail(String email) {
-        String regex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+        String regex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$"; //Regex com o padrão de emails
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(email);
-        return matcher.matches();
+        return matcher.matches(); //Retorna um valor booleano indicando se a String email segue os padrões definidos pelo regex
     }
 
     public static boolean verificadorTelefone(String telefone) {
-        String regex = "^\\(?\\d{2}\\)? ?(?:9\\d{4}|\\d{4})-?\\d{4}$";
+        String regex = "^\\(?\\d{2}\\)? ?(?:9\\d{4}|\\d{4})-?\\d{4}$"; //Regex com o padrão de números de telefone
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(telefone);
-        return matcher.matches();
+        return matcher.matches(); //Retorna um valor booleano indicando se a String telefone segue os padrões definidos pelo regex
     }
 
     public static boolean verificadorDataFormato(String data) {
-        String regex = "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\\d{4}$";
+        String regex = "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\\d{4}$"; //Regex com o padrão de data
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(data);
-        return matcher.matches();
+        return matcher.matches(); //Retorna um valor booleano indicando se a String data segue os padrões definidos pelo regex
 
     }
 }

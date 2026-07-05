@@ -6,22 +6,36 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Conversores {
+    /*
+        Verifica se a String contém um double positivo e retorna o valor certinho. Funciona com '.' e ','.
+        Entrada: valor(String).
+        Saída: double contendo o valor da string, double contendo -1.0 caso a String valor não siga os padrões (valor inválido),
+        double contendo -2.0 caso a String valor tenha um número negativo.
+     */
     public static double conversorDinheiro(String valor) {
-        double valorDouble;
-        Pattern regexDouble = Pattern.compile("^\\d+(\\.?\\d+)?$");
-        Pattern regexVirgula = Pattern.compile("^\\d+(,\\d+)?$");
+
+        double valorDouble; //Declara variável que retornará o valor em double ao final do processo
+
+        //Define os padrões de validação da String valor
+        Pattern regexDouble = Pattern.compile("^\\d+(\\.?\\d+)?$"); //Regex com padrão numérico usando '.'
+        Pattern regexVirgula = Pattern.compile("^\\d+(,\\d+)?$"); //Regex com padrão numérico usando ','
         Matcher matcherDouble = regexDouble.matcher(valor);
         Matcher matcherVirgula = regexVirgula.matcher(valor);
+
+        //Verifica se a String valor segue algum dos padrões declarados acima, se não, não é um valor válido
         if (matcherDouble.matches() || matcherVirgula.matches()) {
+            //Verifica se a String valor segue o padrão com vírgula
             if (matcherVirgula.matches()) {
-                valorDouble=Double.parseDouble(valor.replace(",", "."));
+                valorDouble=Double.parseDouble(valor.replace(",", ".")); //Substitui a vírgula por um ponto final e converte a String valor para double
             } else {
-                valorDouble=Double.parseDouble(valor);
+                valorDouble=Double.parseDouble(valor); //Converte a String valor para double
             }
+
+            //Verifica se o valor(double) é positivo ou nulo
             if (valorDouble>=0) {
-                return valorDouble;
-            } else return -2.0;
-        } else return -1.0;
+                return valorDouble; //Se for um número positivo ou nulo, retorna o valor(double)
+            } else return -2.0; //Se não for um número negativo retornará -2.0
+        } else return -1.0; //Se não for um valor válido retornará -1.0
     }
     /*  
         Formata um número double com até quatro casas decimais. 

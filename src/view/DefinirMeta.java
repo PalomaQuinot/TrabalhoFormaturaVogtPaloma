@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
 
 import model.Meta;
@@ -123,14 +119,21 @@ public class DefinirMeta extends javax.swing.JFrame {
 
     private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
         double meta;
-        meta = Conversores.conversorDinheiro(jTextFieldValorMeta.getText());
+        meta = Conversores.conversorDinheiro(jTextFieldValorMeta.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
+
+        //Verifica se o valor é válido (se for inválido o metodo retorna -1.0)
         if (meta == -1.0) {
             Avisos.avisoValorInvalido();
-        } else if (meta == -2.0) {
+        }
+        //Verifica se o valor é positivo ou nulo (se for negativo o metodo retorna -2.0)
+        else if (meta == -2.0) {
             Avisos.avisoValorNegativo();
-        } else {
+        }
+        //Se o valor não for inválido nem negativo é criado o objeto Meta e a tela se fecha
+        else {
             Meta metaTurma = new Meta(meta);
             System.out.println(metaTurma.toString());
+            this.dispose();
         }
     }//GEN-LAST:event_jButtonSalvarActionPerformed
 
