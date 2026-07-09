@@ -6,6 +6,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Conversores {
+    
+    public static void main(String[] args) {
+        System.out.println(conversorTelefone("(11) 98765-4321"));
+    }
+    
     /*
         Verifica se a String contém um double positivo e retorna o valor certinho. Funciona com '.' e ','.
         Entrada: valor(String).
@@ -69,5 +74,43 @@ public class Conversores {
         }
 
         return formatoFracao.format(valor);
+    }
+    
+    /*
+        Regex utilizado: ^(?:\(\d{2}\)|\d{2}) ?(?:9\d{4}|\d{4})-?\d{4}$
+   
+        Entrada:
+            Celulares (9 dígitos):
+                Formatação completa: (11) 98765-4321
+                Parênteses e espaço (sem traço): (11) 987654321
+                Parênteses e traço (sem espaço): (11)98765-4321
+                Apenas parênteses: (11)987654321
+                Espaço e traço (sem parênteses): 11 98765-4321
+                Apenas espaço: 11 987654321
+                Apenas traço: 1198765-4321
+                Apenas números (sem formatação): 11987654321
+
+            Telefones Fixos (8 dígitos):
+                Formatação completa: (11) 8765-4321
+                Parênteses e espaço (sem traço): (11) 87654321
+                Parênteses e traço (sem espaço): (11)8765-4321
+                Apenas parênteses: (11)87654321
+                Espaço e traço (sem parênteses): 11 8765-4321
+                Apenas espaço: 11 87654321
+                Apenas traço: 118765-4321
+                Apenas números (sem formatação): 1187654321
+   
+        Saída: Apenas espaço: 11 987654321
+    */
+    public static String conversorTelefone(String telefone) {
+        String telefoneFormatado;
+       
+        telefoneFormatado = telefone.replaceAll("\\(|\\)|-| ", "");
+       
+        StringBuilder sb = new StringBuilder(telefoneFormatado);
+        sb.insert(2, " ");;
+       
+        telefoneFormatado = sb.toString();
+        return telefoneFormatado;
     }
 }

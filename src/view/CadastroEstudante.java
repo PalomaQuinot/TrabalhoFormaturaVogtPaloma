@@ -220,7 +220,6 @@ public class CadastroEstudante extends javax.swing.JFrame {
         jLabel11.setText("Turma");
 
         jComboBoxTurmas.setBackground(new java.awt.Color(40, 40, 40));
-        jComboBoxTurmas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         jComboBoxTurmas.addActionListener(this::jComboBoxTurmasActionPerformed);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -324,7 +323,7 @@ public class CadastroEstudante extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBoxTurmasActionPerformed
 
     private void jButtonCancelarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarEstudanteActionPerformed
-        // TODO add your handling code here:
+        this.dispose();
     }//GEN-LAST:event_jButtonCancelarEstudanteActionPerformed
 
     /**

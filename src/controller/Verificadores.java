@@ -74,7 +74,7 @@ public class Verificadores {
     }
 
     public static boolean verificadorTelefone(String telefone) {
-        String regex = "^\\(?\\d{2}\\)? ?(?:9\\d{4}|\\d{4})-?\\d{4}$"; //Regex com o padrão de números de telefone
+        String regex = "^(?:\\(\\d{2}\\)|\\d{2}) ?(?:9\\d{4}|\\d{4})-?\\d{4}$"; //Regex com o padrão de números de telefone
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(telefone);
         return matcher.matches(); //Retorna um valor booleano indicando se a String telefone segue os padrões definidos pelo regex
