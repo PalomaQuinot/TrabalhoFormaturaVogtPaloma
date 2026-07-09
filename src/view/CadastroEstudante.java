@@ -4,10 +4,9 @@
  */
 package view;
 
-/**
- *
- * @author paloma
- */
+import controller.*;
+import model.Estudante;
+
 public class CadastroEstudante extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroEstudante.class.getName());
@@ -62,6 +61,8 @@ public class CadastroEstudante extends javax.swing.JFrame {
         jTextField5.addActionListener(this::jTextField5ActionPerformed);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Cadastrar Estudante");
+        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -220,6 +221,8 @@ public class CadastroEstudante extends javax.swing.JFrame {
         jLabel11.setText("Turma");
 
         jComboBoxTurmas.setBackground(new java.awt.Color(40, 40, 40));
+        jComboBoxTurmas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "INF4AM", "INF4AT", "REFRI4AT" }));
+        jComboBoxTurmas.setSelectedIndex(-1);
         jComboBoxTurmas.addActionListener(this::jComboBoxTurmasActionPerformed);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -244,6 +247,7 @@ public class CadastroEstudante extends javax.swing.JFrame {
 
         jButtonSalvarEstudante.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButtonSalvarEstudante.setText("Salvar");
+        jButtonSalvarEstudante.addActionListener(this::jButtonSalvarEstudanteActionPerformed);
 
         jButtonCancelarEstudante.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButtonCancelarEstudante.setText("Cancelar");
@@ -296,6 +300,7 @@ public class CadastroEstudante extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextFieldNomeEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNomeEstudanteActionPerformed
@@ -325,6 +330,27 @@ public class CadastroEstudante extends javax.swing.JFrame {
     private void jButtonCancelarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarEstudanteActionPerformed
         this.dispose();
     }//GEN-LAST:event_jButtonCancelarEstudanteActionPerformed
+
+    private void jButtonSalvarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarEstudanteActionPerformed
+        String nome, cpf, telefone, email, turma;
+        
+        nome = jTextFieldNomeEstudante.getText();
+        cpf = Conversores.conversorCPF(jTextFieldCPF.getText());
+        telefone =  jTextFieldTelefone.getText();
+        email = jTextFieldEmail.getText();
+        turma = (String)jComboBoxTurmas.getItemAt(0);
+        
+        if (nome.length()>0 && nome.length()<=50) {
+            if (Verificadores.validarCPF(cpf)) {
+                if (Verificadores.verificadorTelefone(telefone)) {
+                    if (Verificadores.verificadorEmail(email)) {
+                        Estudante estudante = new Estudante(nome, cpf, turma, email, telefone);
+                        System.out.println(estudante.toString());
+                    } else Avisos.avisoEmailInvalido();
+                } else Avisos.avisoTelefoneInvalido();
+            } else Avisos.avisoCpfInvalido();
+        } else Avisos.avisoNomeEstudanteCaracteres();
+    }//GEN-LAST:event_jButtonSalvarEstudanteActionPerformed
 
     /**
      * @param args the command line arguments
