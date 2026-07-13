@@ -367,6 +367,60 @@ public class CadastroEvento extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButtonCancelarEstudanteActionPerformed
 
+    private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
+        String nomeEvento, descricao;
+        double valorInvestido, valorArrecadado;
+        Estudante responsavel;
+        LocalDate dataAtual = ZonedDateTime.now(ZoneId.of("America/Sao_Paulo")).toLocalDate(); //Pega a data atual no Brasil
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy"); //Formato Data, será usado depois pra converção da String em LocalDate
+
+        //Atribui os valores às variáveis
+        nomeEvento = jTextFieldNomeEvento.getText();
+        //responsavel = (Estudante) jComboBoxResponsavel.getSelectedItem();
+        responsavel = new Estudante("Rafael", "abc", "abc", "abc", "abc"); //temporário
+        descricao = jTextAreaDescricao.getText();
+        valorInvestido = Conversores.conversorDinheiro(jTextFieldValorInvestido.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
+        valorArrecadado = Conversores.conversorDinheiro(jTextFieldValorArrecadado.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
+
+        //Verifica se a data inserida segue um padrão válido
+        if (Verificadores.verificadorDataFormato(jTextFieldData.getText())) {
+            LocalDate data = LocalDate.parse(jTextFieldData.getText(), formatoData); //Converte a String em LocalDate
+
+            //Verifica se a data inserida é igual a data atual ou anterior a data atual
+            if (data.isBefore(dataAtual) || data.isEqual(dataAtual)) {
+
+                //Verifica se os valores inseridos seguem um padrão válido (se for inválido o metodo retorna -1.0)
+                if (valorInvestido == -1.0 || valorArrecadado == -1.0) {
+                    Avisos.avisoValorInvalido();
+                }
+                //Verifica se o valor é positivo ou nulo (se for negativo o metodo retorna -2.0)
+                else if (valorInvestido == -2.0 || valorArrecadado == -2.0) {
+                    Avisos.avisoValorNegativo();
+                } else {
+
+                    //Verifica o número de caracteres na descrição do evento
+                    if (descricao.length() <= 300 && descricao.length() > 0) {
+                        //Verifica o número de caracteres no nome do evento
+                        if (nomeEvento.length() <= 50 && nomeEvento.length() > 0) {
+                            //Se tudo for validado chega nessa parte
+                            this.id++; //Incrementa ao id do evento
+                            Evento evento = new Evento(nomeEvento, descricao, responsavel, id, valorInvestido, valorArrecadado); //Cria um objeto Evento
+                            System.out.println(evento.toString());
+                            this.dispose(); //Fecha a tela
+                        } else {
+                            Avisos.avisoNomeEventoCaracteres(); //Emite um aviso caso o nome do evento não siga os números de caracteres indicados
+                        }
+                    } else {
+                        Avisos.avisoDescricaoCaracteres(); //Emite um aviso caso a descrição não siga os números de caracteres indicados
+                    }
+                }
+
+            } else {
+                Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida for futura
+            }
+        } else
+            Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida não seguir um padrão válido
+    }
     /**
      * @param args the command line arguments
      */
