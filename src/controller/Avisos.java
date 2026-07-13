@@ -18,4 +18,7 @@ public class Avisos {
     public static void avisoValorInvalido() {
         JOptionPane.showMessageDialog(null,"O valor deve ser numérico", "Valor Inválido", 0);
     }
+    public static void confirmarExclusao() {
+        JOptionPane.showConfirmDialog(null, "Deseja confirmar a exclusão do evento?", "Confirmação", 0);
+    }
 }
