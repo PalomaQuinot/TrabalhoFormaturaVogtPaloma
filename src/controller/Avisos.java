@@ -19,7 +19,7 @@ public class Avisos {
     public static void avisoValorInvalido() {
         JOptionPane.showMessageDialog(null,"O valor deve ser numérico", "Valor Inválido", 0);
     }
-    
+
     //Avisos Tela Cadastro Estudante
     public static void avisoNomeEstudanteCaracteres() {
         JOptionPane.showMessageDialog(null, "Use no mín 1 e no máx 50 caracteres no Nome do Estudante", "Número de Caracteres Inválidos no Nome do Estudante", 0);
@@ -32,5 +32,8 @@ public class Avisos {
     }
     public static void avisoTelefoneInvalido() {
         JOptionPane.showMessageDialog(null,"Insira um número de telefone exitente ", "Telefone Inválido", 0);
+    }
+    public static void confirmarExclusao() {
+        JOptionPane.showConfirmDialog(null, "Deseja confirmar a exclusão do evento?", "Confirmação", 0);
     }
 }
