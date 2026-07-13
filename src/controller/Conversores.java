@@ -113,4 +113,12 @@ public class Conversores {
         telefoneFormatado = sb.toString();
         return telefoneFormatado;
     }
+    
+    public static String conversorCPF(String cpf) {
+        String cpfFormatado;
+        
+        cpfFormatado = cpf.replaceAll("\\.|-| ", "");
+        
+        return cpfFormatado;
+    }
 }
