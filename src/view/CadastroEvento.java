@@ -62,8 +62,8 @@ public class CadastroEvento extends javax.swing.JFrame {
         jTextFieldValorInvestido = new javax.swing.JTextField();
         jTextFieldValorArrecadado = new javax.swing.JTextField();
         jPanel7 = new javax.swing.JPanel();
-        jButtonCancelarEstudante = new javax.swing.JButton();
-        jButtonSalvarEstudante = new javax.swing.JButton();
+        jButtonCancelarEvento = new javax.swing.JButton();
+        jButtonSalvarEvento = new javax.swing.JButton();
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel7.setText("Responsável");
@@ -275,16 +275,17 @@ public class CadastroEvento extends javax.swing.JFrame {
 
         jPanel7.setBackground(new java.awt.Color(0, 0, 51));
 
-        jButtonCancelarEstudante.setBackground(new java.awt.Color(204, 204, 204));
-        jButtonCancelarEstudante.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButtonCancelarEstudante.setForeground(new java.awt.Color(0, 0, 51));
-        jButtonCancelarEstudante.setText("CANCELAR");
-        jButtonCancelarEstudante.addActionListener(this::jButtonCancelarEstudanteActionPerformed);
+        jButtonCancelarEvento.setBackground(new java.awt.Color(204, 204, 204));
+        jButtonCancelarEvento.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jButtonCancelarEvento.setForeground(new java.awt.Color(0, 0, 51));
+        jButtonCancelarEvento.setText("CANCELAR");
+        jButtonCancelarEvento.addActionListener(this::jButtonCancelarEventoActionPerformed);
 
-        jButtonSalvarEstudante.setBackground(new java.awt.Color(204, 204, 204));
-        jButtonSalvarEstudante.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButtonSalvarEstudante.setForeground(new java.awt.Color(0, 0, 51));
-        jButtonSalvarEstudante.setText("SALVAR");
+        jButtonSalvarEvento.setBackground(new java.awt.Color(204, 204, 204));
+        jButtonSalvarEvento.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jButtonSalvarEvento.setForeground(new java.awt.Color(0, 0, 51));
+        jButtonSalvarEvento.setText("SALVAR");
+        jButtonSalvarEvento.addActionListener(this::jButtonSalvarEventoActionPerformed);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -292,9 +293,9 @@ public class CadastroEvento extends javax.swing.JFrame {
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButtonSalvarEstudante, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButtonSalvarEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(55, 55, 55)
-                .addComponent(jButtonCancelarEstudante, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButtonCancelarEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(144, 144, 144))
         );
         jPanel7Layout.setVerticalGroup(
@@ -302,8 +303,8 @@ public class CadastroEvento extends javax.swing.JFrame {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButtonSalvarEstudante, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
-                    .addComponent(jButtonCancelarEstudante, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jButtonSalvarEvento, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+                    .addComponent(jButtonCancelarEvento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(43, Short.MAX_VALUE))
         );
 
@@ -363,11 +364,11 @@ public class CadastroEvento extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextFieldValorArrecadadoActionPerformed
 
-    private void jButtonCancelarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarEstudanteActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonCancelarEstudanteActionPerformed
+    private void jButtonCancelarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarEventoActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jButtonCancelarEventoActionPerformed
 
-    private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
+    private void jButtonSalvarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarEventoActionPerformed
         String nomeEvento, descricao;
         double valorInvestido, valorArrecadado;
         Estudante responsavel;
@@ -420,7 +421,8 @@ public class CadastroEvento extends javax.swing.JFrame {
             }
         } else
             Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida não seguir um padrão válido
-    }
+    }//GEN-LAST:event_jButtonSalvarEventoActionPerformed
+                                         
     /**
      * @param args the command line arguments
      */
@@ -447,8 +449,8 @@ public class CadastroEvento extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButtonCancelarEstudante;
-    private javax.swing.JButton jButtonSalvarEstudante;
+    private javax.swing.JButton jButtonCancelarEvento;
+    private javax.swing.JButton jButtonSalvarEvento;
     private javax.swing.JComboBox<String> jComboBoxResponsavel;
     private javax.swing.JInternalFrame jInternalFrame1;
     private javax.swing.JLabel jLabel1;

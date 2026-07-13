@@ -571,7 +571,6 @@ public class Principal extends javax.swing.JFrame {
     private void jButtonCadastrarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrarEventoActionPerformed
         CadastroEvento novoEvento = new CadastroEvento();
         novoEvento.setVisible(true);
-        this.dispose();
     }//GEN-LAST:event_jButtonCadastrarEventoActionPerformed
 
     private void jButtonDetalhesEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDetalhesEventoActionPerformed
@@ -580,7 +579,6 @@ public class Principal extends javax.swing.JFrame {
         if (linhaSelecionada >= 0) {
             Detalhes detalhar = new Detalhes();
             detalhar.setVisible(true);
-            this.dispose();
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Por favor, selecione uma evento para ver os detalhes");
         }
@@ -589,7 +587,6 @@ public class Principal extends javax.swing.JFrame {
     private void jButtonEditarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEditarEventoActionPerformed
         CadastroEvento novoEvento = new CadastroEvento();
         novoEvento.setVisible(true);
-        this.dispose();
     }//GEN-LAST:event_jButtonEditarEventoActionPerformed
 
     private void jButtonExcluirEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonExcluirEventoActionPerformed
@@ -623,7 +620,6 @@ public class Principal extends javax.swing.JFrame {
     private void jLabelDefinirMetaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelDefinirMetaMouseClicked
         DefinirMeta novaMeta = new DefinirMeta();
         novaMeta.setVisible(true);
-        this.dispose();
     }//GEN-LAST:event_jLabelDefinirMetaMouseClicked
 
     private void jLabelGerarRelatorioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelGerarRelatorioMouseClicked
@@ -633,7 +629,6 @@ public class Principal extends javax.swing.JFrame {
     private void jLabelSobreMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelSobreMouseClicked
         Sobre mostrarSobre = new Sobre();
         mostrarSobre.setVisible(true);
-        this.dispose();
     }//GEN-LAST:event_jLabelSobreMouseClicked
 
     /**

@@ -456,9 +456,9 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace max="32767" attributes="0"/>
-                      <Component id="jButtonSalvarEstudante" min="-2" pref="131" max="-2" attributes="0"/>
+                      <Component id="jButtonSalvarEvento" min="-2" pref="131" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
-                      <Component id="jButtonCancelarEstudante" min="-2" pref="131" max="-2" attributes="0"/>
+                      <Component id="jButtonCancelarEvento" min="-2" pref="131" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="144" max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -468,8 +468,8 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="jButtonSalvarEstudante" pref="58" max="32767" attributes="0"/>
-                          <Component id="jButtonCancelarEstudante" max="32767" attributes="0"/>
+                          <Component id="jButtonSalvarEvento" pref="58" max="32767" attributes="0"/>
+                          <Component id="jButtonCancelarEvento" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace pref="43" max="32767" attributes="0"/>
                   </Group>
@@ -477,7 +477,7 @@
             </DimensionLayout>
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JButton" name="jButtonCancelarEstudante">
+            <Component class="javax.swing.JButton" name="jButtonCancelarEvento">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="cc" green="cc" red="cc" type="rgb"/>
@@ -491,10 +491,10 @@
                 <Property name="text" type="java.lang.String" value="CANCELAR"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonCancelarEstudanteActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonCancelarEventoActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="jButtonSalvarEstudante">
+            <Component class="javax.swing.JButton" name="jButtonSalvarEvento">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="cc" green="cc" red="cc" type="rgb"/>
@@ -507,6 +507,9 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="SALVAR"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonSalvarEventoActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
