@@ -4,7 +4,14 @@
  */
 package view;
 
+import model.Evento;
+import controller.*;
+
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -14,11 +21,28 @@ public class Principal extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Principal.class.getName());
 
-    /**
-     * Creates new form Principal
-     */
+    private static List<Evento> listaEventos = new ArrayList<>();
+    private static double meta=0;
+
+    public static int getlistaEventosSize() {
+        return listaEventos.size();
+    }
+    public static void registrarEmListaEventos(Evento evento) {
+        listaEventos.add(evento);
+    }
+
+    public static void setMeta(double meta) {
+        Principal.meta = meta;
+    }
+
     public Principal() {
         initComponents();
+
+        String textoMeta = Conversores.formatarDouble(meta,2);
+
+        // Coloca o texto no JLabel (Troque 'jLabelMeta' pelo nome da sua variável)
+        jLabelMeta.setText("R$ " + textoMeta);
+
         // Cria um renderizador que centraliza o texto
         javax.swing.table.DefaultTableCellRenderer centerRenderer = new javax.swing.table.DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(javax.swing.JLabel.CENTER);
@@ -36,15 +60,33 @@ public class Principal extends javax.swing.JFrame {
         // Atualiza o visual da tabela imediatamente na tela
         jTableEventos.repaint();
 
-    }
-    public Principal(model.Meta metaRecebida) {
-        initComponents();
-        
-        // Pega o valor de dentro do objeto recebido e converte para texto
-        String valorTexto = String.valueOf(metaRecebida.getMeta());
-        
-        // Coloca o texto no JLabel (Troque 'jLabelMeta' pelo nome da sua variável)
-        jLabelMeta.setText("R$ " + valorTexto);
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID");
+        model.addColumn("Data");
+        model.addColumn("Evento");
+        model.addColumn("Responsável");
+        model.addColumn("Investido");
+        model.addColumn("Arrecadado");
+        model.addColumn("Lucro");
+        model.addColumn("% da meta");
+        jTableEventos.setModel(model);
+        for (Evento evento : listaEventos) {
+            int id = evento.getId();
+            LocalDate data = evento.getData();
+            double investidoDouble = evento.getInvestido(),
+                    arrecadadoDouble = evento.getArrecadado(),
+                    lucroDouble = arrecadadoDouble - investidoDouble,
+                    porcentagemMetaDouble = (lucroDouble*100.0)/ meta;
+            String nomeEvento = evento.getNome(), nomeEstudante = evento.getEstudante().getNome(),
+                    investido = Conversores.formatarDouble(investidoDouble, 2),
+                    arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2),
+                    lucro = Conversores.formatarDouble(lucroDouble, 2),
+                    porcentagemMeta = Conversores.formatarDouble(porcentagemMetaDouble,2);
+            System.out.println(id+" "+data+" "+nomeEvento+" "+nomeEstudante+" "+investido+" "+arrecadado+" "+lucro+" "+porcentagemMeta);
+
+            model.addRow(new Object[]{id, data, nomeEvento, nomeEstudante, investido, arrecadado, lucro, porcentagemMeta});
+        }
+
     }
 
     /**
@@ -571,6 +613,7 @@ public class Principal extends javax.swing.JFrame {
     private void jButtonCadastrarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrarEventoActionPerformed
         CadastroEvento novoEvento = new CadastroEvento();
         novoEvento.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButtonCadastrarEventoActionPerformed
 
     private void jButtonDetalhesEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDetalhesEventoActionPerformed
@@ -620,6 +663,7 @@ public class Principal extends javax.swing.JFrame {
     private void jLabelDefinirMetaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelDefinirMetaMouseClicked
         DefinirMeta novaMeta = new DefinirMeta();
         novaMeta.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jLabelDefinirMetaMouseClicked
 
     private void jLabelGerarRelatorioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelGerarRelatorioMouseClicked
@@ -629,6 +673,7 @@ public class Principal extends javax.swing.JFrame {
     private void jLabelSobreMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelSobreMouseClicked
         Sobre mostrarSobre = new Sobre();
         mostrarSobre.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jLabelSobreMouseClicked
 
     /**

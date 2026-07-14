@@ -1,8 +1,5 @@
 package view;
 
-import model.Meta;
-import controller.*;
-
 /**
  *
  * @author aluno
@@ -186,10 +183,11 @@ public class DefinirMeta extends javax.swing.JFrame {
         novaMeta = controller.Conversores.conversorDinheiro(stringMeta);
 
         if (novaMeta >= 0) {
-            model.Meta meta = new model.Meta(novaMeta);
+            Principal.setMeta(novaMeta);
 
-            Principal abrirPrincipal = new Principal(meta);
+            Principal abrirPrincipal = new Principal();
             abrirPrincipal.setVisible(true);
+
             this.dispose();
         }else if (novaMeta == -1){
             
