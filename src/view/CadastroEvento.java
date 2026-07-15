@@ -10,6 +10,8 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -20,6 +22,8 @@ public class CadastroEvento extends javax.swing.JFrame {
     private int idNovoEvento = Principal.getlistaEventosSize();
     private int idEventoExistente;
 
+    private static List<Estudante> listaEstudantes = Principal.getListaEstudantes();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroEvento.class.getName());
 
     /**
@@ -27,11 +31,24 @@ public class CadastroEvento extends javax.swing.JFrame {
      */
     public CadastroEvento() {
         initComponents();
+
+        jComboBoxResponsavel.removeAllItems();
+        for (Estudante estudante : listaEstudantes) {
+            String nomeResponsavel = estudante.getNome();
+            jComboBoxResponsavel.addItem(nomeResponsavel);
+        }
     }
 
-    public CadastroEvento(int id, String nome, String data, String descricao, String investido, String arrecadado) {
+    public CadastroEvento(int id, String nome, String responsavel, String data, String descricao, String investido, String arrecadado) {
         initComponents();
 
+        jComboBoxResponsavel.removeAllItems();
+        for (Estudante estudante : listaEstudantes) {
+            String nomeResponsavel = estudante.getNome();
+            jComboBoxResponsavel.addItem(nomeResponsavel);
+        }
+
+        jComboBoxResponsavel.setSelectedItem(responsavel);
         jTextFieldNomeEvento.setText(nome);
         jTextFieldData.setText(data);
         jTextAreaDescricao.setText(descricao);
@@ -390,8 +407,7 @@ public class CadastroEvento extends javax.swing.JFrame {
 
         //Atribui os valores às variáveis
         nomeEvento = jTextFieldNomeEvento.getText();
-        //responsavel = (Estudante) jComboBoxResponsavel.getSelectedItem();
-        responsavel = new Estudante("Rafael", "abc", "abc", "abc", "abc"); //temporário
+        responsavel = (Estudante) jComboBoxResponsavel.getSelectedItem();
         descricao = jTextAreaDescricao.getText();
         valorInvestido = Conversores.conversorDinheiro(jTextFieldValorInvestido.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
         valorArrecadado = Conversores.conversorDinheiro(jTextFieldValorArrecadado.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido

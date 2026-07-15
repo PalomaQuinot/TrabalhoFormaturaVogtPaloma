@@ -357,6 +357,12 @@ public class CadastroEstudante extends javax.swing.JFrame {
                     if (Verificadores.verificadorEmail(email)) {
                         Estudante estudante = new Estudante(nome, cpf, turma, email, telefone);
                         System.out.println(estudante.toString());
+
+                        Principal.registrarEmListaEstudantes(estudante);
+                        Principal abrirPrincipal = new Principal();
+                        abrirPrincipal.setVisible(true);
+
+                        this.dispose();
                     } else Avisos.avisoEmailInvalido();
                 } else Avisos.avisoTelefoneInvalido();
             } else Avisos.avisoCpfInvalido();
