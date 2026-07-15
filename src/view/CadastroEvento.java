@@ -17,7 +17,8 @@ import java.time.format.DateTimeFormatter;
  */
 public class CadastroEvento extends javax.swing.JFrame {
 
-    private int id = Principal.getlistaEventosSize();
+    private int idNovoEvento = Principal.getlistaEventosSize();
+    private int idEventoExistente;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroEvento.class.getName());
 
@@ -28,6 +29,16 @@ public class CadastroEvento extends javax.swing.JFrame {
         initComponents();
     }
 
+    public CadastroEvento(int id, String nome, String data, String descricao, String investido, String arrecadado) {
+        initComponents();
+
+        jTextFieldNomeEvento.setText(nome);
+        jTextFieldData.setText(data);
+        jTextAreaDescricao.setText(descricao);
+        jTextFieldValorInvestido.setText(investido);
+        jTextFieldValorArrecadado.setText(arrecadado);
+        idEventoExistente = id;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -406,16 +417,28 @@ public class CadastroEvento extends javax.swing.JFrame {
                         //Verifica o número de caracteres no nome do evento
                         if (nomeEvento.length() <= 50 && nomeEvento.length() > 0) {
                             //Se tudo for validado chega nessa parte
-                            this.id++; //Incrementa ao id do evento
-                            Evento evento = new Evento(nomeEvento, descricao, responsavel, id, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
-                            System.out.println(evento.toString());
+                            if (idEventoExistente > 0) {
+                                Evento evento = new Evento(nomeEvento, descricao, responsavel, idEventoExistente, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
+                                System.out.println(evento.toString());
 
-                            Principal.registrarEmListaEventos(evento); //Metodo que salva o objeto evento em uma lista na tela Principal
+                                Principal.editarListaEventos(evento);
 
-                            Principal abrirPrincipal = new Principal();
-                            abrirPrincipal.setVisible(true);
+                                Principal abrirPrincipal = new Principal();
+                                abrirPrincipal.setVisible(true);
 
-                            this.dispose(); //Fecha a tela
+                                this.dispose(); //Fecha a tela
+                            }else {
+                                this.idNovoEvento++; //Incrementa ao id do evento
+                                Evento evento = new Evento(nomeEvento, descricao, responsavel, idNovoEvento, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
+                                System.out.println(evento.toString());
+
+                                Principal.registrarEmListaEventos(evento); //Metodo que salva o objeto evento em uma lista na tela Principal
+
+                                Principal abrirPrincipal = new Principal();
+                                abrirPrincipal.setVisible(true);
+
+                                this.dispose(); //Fecha a tela
+                            }
                         } else {
                             Avisos.avisoNomeEventoCaracteres(); //Emite um aviso caso o nome do evento não siga os números de caracteres indicados
                         }

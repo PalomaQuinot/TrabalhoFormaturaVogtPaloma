@@ -10,6 +10,7 @@ import controller.*;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,8 +28,19 @@ public class Principal extends javax.swing.JFrame {
     public static int getlistaEventosSize() {
         return listaEventos.size();
     }
+
     public static void registrarEmListaEventos(Evento evento) {
         listaEventos.add(evento);
+    }
+
+    public static void editarListaEventos(Evento evento) {
+        for (Evento eventoLista : listaEventos) {
+            if (eventoLista.getId()==evento.getId()) {
+                int index = listaEventos.indexOf(eventoLista);
+                listaEventos.set(index, evento);
+                break;
+            }
+        }
     }
 
     public static void setMeta(double meta) {
@@ -71,8 +83,10 @@ public class Principal extends javax.swing.JFrame {
         model.addColumn("% da meta");
         jTableEventos.setModel(model);
         for (Evento evento : listaEventos) {
+            DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
             int id = evento.getId();
-            LocalDate data = evento.getData();
+            String data = evento.getData().format(formatador);
             double investidoDouble = evento.getInvestido(),
                     arrecadadoDouble = evento.getArrecadado(),
                     lucroDouble = arrecadadoDouble - investidoDouble,
@@ -628,8 +642,31 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonDetalhesEventoActionPerformed
 
     private void jButtonEditarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEditarEventoActionPerformed
-        CadastroEvento novoEvento = new CadastroEvento();
-        novoEvento.setVisible(true);
+        int linhaSelecionada = jTableEventos.getSelectedRow();
+
+        if (linhaSelecionada >= 0) {
+            String nome="", data="", descricao="", investido="", arrecadado="";
+            int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
+
+            for(Evento evento : listaEventos) {
+                if (id == evento.getId()) {
+                    nome = evento.getNome();
+                    descricao = evento.getDescricao();
+                    investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".",",");
+                    arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".",",");
+
+                    DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                    data = evento.getData().format(formatador);
+                    break;
+                }
+            }
+
+            CadastroEvento evento = new CadastroEvento(id, nome, data, descricao, investido, arrecadado);
+            evento.setVisible(true);
+            this.dispose();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, selecione uma evento para editá-lo");
+        }
     }//GEN-LAST:event_jButtonEditarEventoActionPerformed
 
     private void jButtonExcluirEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonExcluirEventoActionPerformed
