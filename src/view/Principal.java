@@ -29,7 +29,7 @@ public class Principal extends javax.swing.JFrame {
     public static void registrarEmListaEstudantes(Estudante estudante) {
         listaEstudantes.add(estudante);
 
-        listaEstudantes.sort(null);
+        Collections.sort(listaEstudantes);
     }
 
     public static List<Estudante> getListaEstudantes() {

@@ -340,6 +340,8 @@ public class CadastroEstudante extends javax.swing.JFrame {
 
     private void jButtonCancelarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarEstudanteActionPerformed
         this.dispose();
+        Principal abrirPrincipal = new Principal();
+        abrirPrincipal.setVisible(true);
     }//GEN-LAST:event_jButtonCancelarEstudanteActionPerformed
 
     private void jButtonSalvarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarEstudanteActionPerformed
