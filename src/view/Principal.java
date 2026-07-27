@@ -209,6 +209,11 @@ public class Principal extends javax.swing.JFrame {
         jLabelEstudantes.setForeground(new java.awt.Color(255, 255, 255));
         jLabelEstudantes.setText("Estudantes");
         jLabelEstudantes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabelEstudantes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabelEstudantesMouseClicked(evt);
+            }
+        });
 
         jLabelDefinirMeta.setForeground(new java.awt.Color(255, 255, 255));
         jLabelDefinirMeta.setText("Definir meta");
@@ -728,6 +733,12 @@ public class Principal extends javax.swing.JFrame {
         mostrarSobre.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jLabelSobreMouseClicked
+
+    private void jLabelEstudantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelEstudantesMouseClicked
+        CadastroEstudante mostrarCadastroEstudante = new CadastroEstudante();
+        mostrarCadastroEstudante.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabelEstudantesMouseClicked
 
     /**
      * @param args the command line arguments
