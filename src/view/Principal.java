@@ -48,7 +48,7 @@ public class Principal extends javax.swing.JFrame {
 
     public static void editarListaEventos(Evento evento) {
         for (Evento eventoLista : listaEventos) {
-            if (eventoLista.getId()==evento.getId()) {
+            if (eventoLista.getId() == evento.getId()) {
                 int index = listaEventos.indexOf(eventoLista);
                 listaEventos.set(index, evento);
                 break;
@@ -56,19 +56,80 @@ public class Principal extends javax.swing.JFrame {
         }
     }
 
-    private static double meta=0;
+    private static double meta = 0;
 
     public static void setMeta(double meta) {
         Principal.meta = meta;
     }
 
+    private static double investido = 0,
+            arrecadado = 0,
+            lucro = 0,
+            porcentagem = 0;
+
+    public static void editValores(int id) {
+
+        for (Evento evento : listaEventos) {
+            if (evento.getId() == id) {
+
+                double antigoInvestido = evento.getInvestido();
+                double antigoArrecadado = evento.getArrecadado();
+
+                System.out.println(antigoInvestido);
+
+                Principal.investido -= antigoInvestido;
+                Principal.arrecadado -= antigoArrecadado;
+
+                break;
+            }
+        }
+    }
+
+    public static void setValores(double novoInvestido, double novoArrecadado) {
+        Principal.investido += novoInvestido;
+
+        Principal.arrecadado += novoArrecadado;
+
+        Principal.lucro = Principal.arrecadado - Principal.investido;
+
+    }
+
+    public static void definirProgressBar() {
+
+        if (Principal.meta == 0) {
+            if (Principal.lucro > 0) {
+                Principal.porcentagem = 100;
+            } else {
+                Principal.porcentagem = 0;
+            }
+        } else {
+            Principal.porcentagem = ((Principal.lucro * 100) / Principal.meta);
+        }
+    }
+
     public Principal() {
         initComponents();
 
-        String textoMeta = Conversores.formatarDouble(meta,2);
-
+        String textoMeta = Conversores.formatarDouble(meta, 2);
         // Coloca o texto no JLabel (Troque 'jLabelMeta' pelo nome da sua variável)
         jLabelMeta.setText("R$ " + textoMeta);
+
+        String textoInvestido = Conversores.formatarDouble(investido, 2);
+        jLabelValorInvestido.setText("R$ " + textoInvestido);
+
+        String textoArrecadado = Conversores.formatarDouble(arrecadado, 2);
+        jLabelValorArrecadado.setText("R$ " + textoArrecadado);
+
+        String textoLucro = Conversores.formatarDouble(lucro, 2);
+        jLabelLucro.setText("R$ " + textoLucro);
+
+        definirProgressBar();
+
+        String textoPorcentagem = String.valueOf(porcentagem);
+        jLabelPorcentagem.setText(textoPorcentagem + "%");
+
+        int progressBar = (int) porcentagem;
+        jProgressBarMeta.setValue(progressBar);
 
         // Cria um renderizador que centraliza o texto
         javax.swing.table.DefaultTableCellRenderer centerRenderer = new javax.swing.table.DefaultTableCellRenderer();
@@ -105,17 +166,18 @@ public class Principal extends javax.swing.JFrame {
             double investidoDouble = evento.getInvestido(),
                     arrecadadoDouble = evento.getArrecadado(),
                     lucroDouble = arrecadadoDouble - investidoDouble,
-                    porcentagemMetaDouble = (lucroDouble*100.0)/ meta;
+                    porcentagemMetaDouble = (lucroDouble * 100.0) / meta;
             String nomeEvento = evento.getNome(), nomeEstudante = evento.getEstudante().getNome(),
                     investido = Conversores.formatarDouble(investidoDouble, 2),
                     arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2),
                     lucro = Conversores.formatarDouble(lucroDouble, 2),
-                    porcentagemMeta = Conversores.formatarDouble(porcentagemMetaDouble,2);
-            System.out.println(id+" "+data+" "+nomeEvento+" "+nomeEstudante+" "+investido+" "+arrecadado+" "+lucro+" "+porcentagemMeta);
+                    porcentagemMeta = Conversores.formatarDouble(porcentagemMetaDouble, 2);
+            System.out.println(id + " " + data + " " + nomeEvento + " " + nomeEstudante + " " + investido + " " + arrecadado + " " + lucro + " " + porcentagemMeta);
 
             model.addRow(new Object[]{id, data, nomeEvento, nomeEstudante, investido, arrecadado, lucro, porcentagemMeta});
         }
 
+        //Atualiza valores do cabeçalho
     }
 
     /**
@@ -341,7 +403,6 @@ public class Principal extends javax.swing.JFrame {
         jLabelMeta2.setForeground(new java.awt.Color(255, 255, 255));
         jLabelMeta2.setText("|");
 
-        jLabelPorcentagem.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         jLabelPorcentagem.setForeground(new java.awt.Color(255, 255, 255));
         jLabelPorcentagem.setText("0%");
 
@@ -459,7 +520,7 @@ public class Principal extends javax.swing.JFrame {
         jScrollPane3.setAutoscrolls(true);
 
         jTableEventos.setBackground(new java.awt.Color(255, 255, 255));
-        jTableEventos.setForeground(new java.awt.Color(204, 0, 255));
+        jTableEventos.setForeground(new java.awt.Color(0, 0, 0));
         jTableEventos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null},
@@ -654,7 +715,24 @@ public class Principal extends javax.swing.JFrame {
         int linhaSelecionada = jTableEventos.getSelectedRow();
 
         if (linhaSelecionada >= 0) {
-            Detalhes detalhar = new Detalhes();
+           String nome = "", responsavel = "", data = "", descricao = "", investido = "", arrecadado = "";
+            int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
+
+            for (Evento evento : listaEventos) {
+                if (evento.getId() == id) {
+                    nome = evento.getNome();
+                    responsavel = evento.getEstudante().getNome();
+                    descricao = evento.getDescricao();
+                    investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".", ",");
+                    arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".", ",");
+
+                    DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                    data = evento.getData().format(formatador);
+                    break;
+                }
+            }
+
+            Detalhes detalhar = new Detalhes(id, nome, responsavel, data, descricao, investido, arrecadado);
             detalhar.setVisible(true);
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Por favor, selecione uma evento para ver os detalhes");
@@ -665,16 +743,16 @@ public class Principal extends javax.swing.JFrame {
         int linhaSelecionada = jTableEventos.getSelectedRow();
 
         if (linhaSelecionada >= 0) {
-            String nome="", resposavel="", data="", descricao="", investido="", arrecadado="";
+            String nome = "", resposavel = "", data = "", descricao = "", investido = "", arrecadado = "";
             int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
 
-            for(Evento evento : listaEventos) {
+            for (Evento evento : listaEventos) {
                 if (id == evento.getId()) {
                     nome = evento.getNome();
                     resposavel = evento.getEstudante().getNome();
                     descricao = evento.getDescricao();
-                    investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".",",");
-                    arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".",",");
+                    investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".", ",");
+                    arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".", ",");
 
                     DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                     data = evento.getData().format(formatador);

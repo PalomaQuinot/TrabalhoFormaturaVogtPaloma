@@ -64,8 +64,6 @@ public class CadastroEstudante extends javax.swing.JFrame {
         setMinimumSize(new java.awt.Dimension(0, 759));
         setPreferredSize(new java.awt.Dimension(582, 759));
         setResizable(false);
-        setTitle("Cadastrar Estudante");
-        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 51));
 
@@ -227,10 +225,6 @@ public class CadastroEstudante extends javax.swing.JFrame {
 
         jComboBoxTurmas.setBackground(new java.awt.Color(255, 255, 255));
         jComboBoxTurmas.setForeground(new java.awt.Color(0, 0, 51));
-        jComboBoxTurmas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBoxTurmas.setBackground(new java.awt.Color(40, 40, 40));
-        jComboBoxTurmas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "INF4AM", "INF4AT", "REFRI4AT" }));
-        jComboBoxTurmas.setSelectedIndex(-1);
         jComboBoxTurmas.addActionListener(this::jComboBoxTurmasActionPerformed);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -253,6 +247,7 @@ public class CadastroEstudante extends javax.swing.JFrame {
                 .addGap(0, 8, Short.MAX_VALUE))
         );
 
+        jButtonSalvarEstudante.setBackground(new java.awt.Color(204, 204, 204));
         jButtonSalvarEstudante.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButtonSalvarEstudante.setForeground(new java.awt.Color(0, 0, 51));
         jButtonSalvarEstudante.setText("SALVAR");

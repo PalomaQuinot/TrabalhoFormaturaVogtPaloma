@@ -440,10 +440,14 @@ public class CadastroEvento extends javax.swing.JFrame {
                         if (nomeEvento.length() <= 50 && nomeEvento.length() > 0) {
                             //Se tudo for validado chega nessa parte
                             if (idEventoExistente > 0) {
+                                Principal.editValores(idEventoExistente);
+                                
                                 Evento evento = new Evento(nomeEvento, descricao, responsavel, idEventoExistente, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
                                 System.out.println(evento.toString());
 
                                 Principal.editarListaEventos(evento);
+                                
+                                Principal.setValores(valorInvestido, valorArrecadado);
 
                                 Principal abrirPrincipal = new Principal();
                                 abrirPrincipal.setVisible(true);
@@ -455,6 +459,8 @@ public class CadastroEvento extends javax.swing.JFrame {
                                 System.out.println(evento.toString());
 
                                 Principal.registrarEmListaEventos(evento); //Metodo que salva o objeto evento em uma lista na tela Principal
+                                
+                                Principal.setValores(valorInvestido, valorArrecadado);
 
                                 Principal abrirPrincipal = new Principal();
                                 abrirPrincipal.setVisible(true);
