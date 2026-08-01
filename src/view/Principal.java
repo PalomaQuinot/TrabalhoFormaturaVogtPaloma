@@ -4,6 +4,7 @@
  */
 package view;
 
+import model.Estudante;
 import model.Evento;
 import controller.*;
 
@@ -13,6 +14,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 /**
  *
@@ -22,8 +24,19 @@ public class Principal extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Principal.class.getName());
 
+    private static List<Estudante> listaEstudantes = new ArrayList<>();
+
+    public static void registrarEmListaEstudantes(Estudante estudante) {
+        listaEstudantes.add(estudante);
+
+        Collections.sort(listaEstudantes);
+    }
+
+    public static List<Estudante> getListaEstudantes() {
+        return listaEstudantes;
+    }
+
     private static List<Evento> listaEventos = new ArrayList<>();
-    private static double meta=0;
 
     public static int getlistaEventosSize() {
         return listaEventos.size();
@@ -42,6 +55,8 @@ public class Principal extends javax.swing.JFrame {
             }
         }
     }
+
+    private static double meta=0;
 
     public static void setMeta(double meta) {
         Principal.meta = meta;
@@ -194,6 +209,11 @@ public class Principal extends javax.swing.JFrame {
         jLabelEstudantes.setForeground(new java.awt.Color(255, 255, 255));
         jLabelEstudantes.setText("Estudantes");
         jLabelEstudantes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabelEstudantes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabelEstudantesMouseClicked(evt);
+            }
+        });
 
         jLabelDefinirMeta.setForeground(new java.awt.Color(255, 255, 255));
         jLabelDefinirMeta.setText("Definir meta");
@@ -645,12 +665,13 @@ public class Principal extends javax.swing.JFrame {
         int linhaSelecionada = jTableEventos.getSelectedRow();
 
         if (linhaSelecionada >= 0) {
-            String nome="", data="", descricao="", investido="", arrecadado="";
+            String nome="", resposavel="", data="", descricao="", investido="", arrecadado="";
             int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
 
             for(Evento evento : listaEventos) {
                 if (id == evento.getId()) {
                     nome = evento.getNome();
+                    resposavel = evento.getEstudante().getNome();
                     descricao = evento.getDescricao();
                     investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".",",");
                     arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".",",");
@@ -661,7 +682,7 @@ public class Principal extends javax.swing.JFrame {
                 }
             }
 
-            CadastroEvento evento = new CadastroEvento(id, nome, data, descricao, investido, arrecadado);
+            CadastroEvento evento = new CadastroEvento(id, nome, resposavel, data, descricao, investido, arrecadado);
             evento.setVisible(true);
             this.dispose();
         } else {
@@ -712,6 +733,12 @@ public class Principal extends javax.swing.JFrame {
         mostrarSobre.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jLabelSobreMouseClicked
+
+    private void jLabelEstudantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelEstudantesMouseClicked
+        CadastroEstudante mostrarCadastroEstudante = new CadastroEstudante();
+        mostrarCadastroEstudante.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabelEstudantesMouseClicked
 
     /**
      * @param args the command line arguments

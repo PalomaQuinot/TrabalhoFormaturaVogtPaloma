@@ -10,6 +10,8 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -20,6 +22,8 @@ public class CadastroEvento extends javax.swing.JFrame {
     private int idNovoEvento = Principal.getlistaEventosSize();
     private int idEventoExistente;
 
+    private static List<Estudante> listaEstudantes = Principal.getListaEstudantes();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroEvento.class.getName());
 
     /**
@@ -27,11 +31,24 @@ public class CadastroEvento extends javax.swing.JFrame {
      */
     public CadastroEvento() {
         initComponents();
+
+        jComboBoxResponsavel.removeAllItems();
+        for (Estudante estudante : listaEstudantes) {
+            String nomeResponsavel = estudante.getNome();
+            jComboBoxResponsavel.addItem(nomeResponsavel);
+        }
     }
 
-    public CadastroEvento(int id, String nome, String data, String descricao, String investido, String arrecadado) {
+    public CadastroEvento(int id, String nome, String responsavel, String data, String descricao, String investido, String arrecadado) {
         initComponents();
 
+        jComboBoxResponsavel.removeAllItems();
+        for (Estudante estudante : listaEstudantes) {
+            String nomeResponsavel = estudante.getNome();
+            jComboBoxResponsavel.addItem(nomeResponsavel);
+        }
+
+        jComboBoxResponsavel.setSelectedItem(responsavel);
         jTextFieldNomeEvento.setText(nome);
         jTextFieldData.setText(data);
         jTextAreaDescricao.setText(descricao);
@@ -384,14 +401,19 @@ public class CadastroEvento extends javax.swing.JFrame {
     private void jButtonSalvarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarEventoActionPerformed
         String nomeEvento, descricao;
         double valorInvestido, valorArrecadado;
-        Estudante responsavel;
+        String responsavelNome;
+        Estudante responsavel=null;
         LocalDate dataAtual = ZonedDateTime.now(ZoneId.of("America/Sao_Paulo")).toLocalDate(); //Pega a data atual no Brasil
         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy"); //Formato Data, será usado depois pra converção da String em LocalDate
 
         //Atribui os valores às variáveis
         nomeEvento = jTextFieldNomeEvento.getText();
-        //responsavel = (Estudante) jComboBoxResponsavel.getSelectedItem();
-        responsavel = new Estudante("Rafael", "abc", "abc", "abc", "abc"); //temporário
+        responsavelNome = (String) jComboBoxResponsavel.getSelectedItem();
+        for (Estudante estudante : listaEstudantes) {
+            if (estudante.getNome().equals(responsavelNome)) {
+                responsavel=estudante;
+            }
+        }
         descricao = jTextAreaDescricao.getText();
         valorInvestido = Conversores.conversorDinheiro(jTextFieldValorInvestido.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
         valorArrecadado = Conversores.conversorDinheiro(jTextFieldValorArrecadado.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
@@ -452,6 +474,7 @@ public class CadastroEvento extends javax.swing.JFrame {
             }
         } else
             Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida não seguir um padrão válido
+    
     }//GEN-LAST:event_jButtonSalvarEventoActionPerformed
                                          
     /**

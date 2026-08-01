@@ -5,7 +5,7 @@ package model;
  *
  * @author paloma
  */
-public class Estudante {
+public class Estudante implements Comparable<Estudante>{
     private String nome, cpf, turma, email, telefone;
 
     public Estudante(String nome, String cpf, String turma, String email, String telefone) {
@@ -24,6 +24,11 @@ public class Estudante {
     @Override
     public String toString() {
         return "Estudante{" + "nome=" + nome + ", cpf=" + cpf + ", turma=" + turma + ", email=" + email + ", telefone=" + telefone + '}';
+    }
+
+    @Override
+    public int compareTo(Estudante outro) {
+        return this.nome.compareTo(outro.nome);
     }
     
 }
