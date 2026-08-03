@@ -19,6 +19,9 @@ public class Avisos {
     public static void avisoValorInvalido() {
         JOptionPane.showMessageDialog(null,"O valor deve ser numérico", "Valor Inválido", 0);
     }
+    public static void avisoNenhumEstudanteCadastrado() {
+        JOptionPane.showMessageDialog(null,"Cadastre um estudante antes", "Nenhum Estudante Cadastrado", 0);
+    }
 
     //Avisos Tela Cadastro Estudante
     public static void avisoNomeEstudanteCaracteres() {
@@ -33,7 +36,20 @@ public class Avisos {
     public static void avisoTelefoneInvalido() {
         JOptionPane.showMessageDialog(null,"Insira um número de telefone exitente ", "Telefone Inválido", 0);
     }
-    public static void confirmarExclusao() {
-        JOptionPane.showConfirmDialog(null, "Deseja confirmar a exclusão do evento?", "Confirmação", 0);
+    
+    
+    //Avisos Tela Principal
+    public static int confirmarExclusao() {
+        int excluir = JOptionPane.showConfirmDialog(null, "Deseja confirmar a exclusão do evento?", "Confirmação", 0);
+        return excluir;
+    }
+    public static void verDetalhes() {
+        JOptionPane.showMessageDialog(null, "Por favor, selecione um evento para ver os detalhes");
+    }
+    public static void editarEvento() {
+        JOptionPane.showMessageDialog(null, "Por favor, selecione um evento para editá-lo");
+    }
+    public static void excluirEvento() {
+        JOptionPane.showMessageDialog(null, "Por favor, selecione um evento para excluir");
     }
 }

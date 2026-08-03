@@ -47,9 +47,9 @@ public class Principal extends javax.swing.JFrame {
     }
 
     public static void editarListaEventos(Evento evento) {
-        for (Evento eventoLista : listaEventos) {
-            if (eventoLista.getId() == evento.getId()) {
-                int index = listaEventos.indexOf(eventoLista);
+        for (Evento eventoAntigo : listaEventos) {
+            if (eventoAntigo.getId() == evento.getId()) {
+                int index = listaEventos.indexOf(eventoAntigo);
                 listaEventos.set(index, evento);
                 break;
             }
@@ -172,6 +172,7 @@ public class Principal extends javax.swing.JFrame {
                     arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2),
                     lucro = Conversores.formatarDouble(lucroDouble, 2),
                     porcentagemMeta = Conversores.formatarDouble(porcentagemMetaDouble, 2);
+
             System.out.println(id + " " + data + " " + nomeEvento + " " + nomeEstudante + " " + investido + " " + arrecadado + " " + lucro + " " + porcentagemMeta);
 
             model.addRow(new Object[]{id, data, nomeEvento, nomeEstudante, investido, arrecadado, lucro, porcentagemMeta});
@@ -269,7 +270,7 @@ public class Principal extends javax.swing.JFrame {
         });
 
         jLabelEstudantes.setForeground(new java.awt.Color(255, 255, 255));
-        jLabelEstudantes.setText("Estudantes");
+        jLabelEstudantes.setText("Cadastrar Estudante");
         jLabelEstudantes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabelEstudantes.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -706,36 +707,52 @@ public class Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonCadastrarEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrarEventoActionPerformed
-        CadastroEvento novoEvento = new CadastroEvento();
-        novoEvento.setVisible(true);
-        this.dispose();
+        if (!listaEstudantes.isEmpty()) {
+            CadastroEvento novoEvento = new CadastroEvento();
+            novoEvento.setVisible(true);
+            this.dispose();
+        } else Avisos.avisoNenhumEstudanteCadastrado();
+
     }//GEN-LAST:event_jButtonCadastrarEventoActionPerformed
 
     private void jButtonDetalhesEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDetalhesEventoActionPerformed
         int linhaSelecionada = jTableEventos.getSelectedRow();
 
         if (linhaSelecionada >= 0) {
-           String nome = "", responsavel = "", data = "", descricao = "", investido = "", arrecadado = "";
+            String nome = "", responsavel = "", data = "", descricao = "", investido = "", arrecadado = "", lucro = "", porcentagem = "";
+            String cpf = "", turma = "", telefone = "", email = "";
             int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
+            //double DoubleInvestido, DoubleArrecadado, DoubleLucro;
 
             for (Evento evento : listaEventos) {
                 if (evento.getId() == id) {
+                    //DoubleInvestido = Principal.lucro;
+                    
                     nome = evento.getNome();
                     responsavel = evento.getEstudante().getNome();
                     descricao = evento.getDescricao();
                     investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".", ",");
                     arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".", ",");
+                    lucro = Conversores.formatarDouble(Principal.lucro, 2);
+                    porcentagem = String.valueOf(Principal.porcentagem);
 
                     DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                     data = evento.getData().format(formatador);
+                    
+                    cpf = Conversores.conversorCPF(evento.getEstudante().getCpf());
+                    telefone = Conversores.conversorTelefone(evento.getEstudante().getTelefone());
+                    turma = evento.getEstudante().getTurma();
+                    email = evento.getEstudante().getEmail();
+                    
                     break;
                 }
             }
 
-            Detalhes detalhar = new Detalhes(id, nome, responsavel, data, descricao, investido, arrecadado);
+            Detalhes detalhar = new Detalhes(id, nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem, cpf, telefone, turma, email);
             detalhar.setVisible(true);
+            this.dispose();
         } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, selecione uma evento para ver os detalhes");
+            Avisos.verDetalhes();
         }
     }//GEN-LAST:event_jButtonDetalhesEventoActionPerformed
 
@@ -764,7 +781,7 @@ public class Principal extends javax.swing.JFrame {
             evento.setVisible(true);
             this.dispose();
         } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, selecione uma evento para editá-lo");
+           Avisos.editarEvento();
         }
     }//GEN-LAST:event_jButtonEditarEventoActionPerformed
 
@@ -773,7 +790,8 @@ public class Principal extends javax.swing.JFrame {
 
         if (linhaSelecionada >= 0) {
 
-            int excluir = JOptionPane.showConfirmDialog(null, "Deseja confirmar a exclusão do evento?", "Confirmação", 0);
+            
+            int excluir = Avisos.confirmarExclusao();
 
             System.out.println(excluir);
 
@@ -788,7 +806,7 @@ public class Principal extends javax.swing.JFrame {
 
         } else {
             //mensagem caso não tenha linha selecionada
-            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, selecione um evento para excluir");
+            Avisos.excluirEvento();
         }
     }//GEN-LAST:event_jButtonExcluirEventoActionPerformed
 

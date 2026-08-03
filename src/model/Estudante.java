@@ -19,6 +19,18 @@ public class Estudante implements Comparable<Estudante>{
     public String getNome() {
         return nome;
     }
+    public String getCpf(){
+        return cpf;
+    }
+    public String getTelefone(){
+        return telefone;
+    }
+    public String getTurma(){
+        return turma;
+    }
+    public String getEmail(){
+        return email;
+    }
     
 
     @Override

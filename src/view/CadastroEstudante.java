@@ -225,6 +225,8 @@ public class CadastroEstudante extends javax.swing.JFrame {
 
         jComboBoxTurmas.setBackground(new java.awt.Color(255, 255, 255));
         jComboBoxTurmas.setForeground(new java.awt.Color(0, 0, 51));
+        jComboBoxTurmas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "INF4AM", "REFRI4AM", "INF4AT" }));
+        jComboBoxTurmas.setSelectedIndex(-1);
         jComboBoxTurmas.addActionListener(this::jComboBoxTurmasActionPerformed);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -342,7 +344,7 @@ public class CadastroEstudante extends javax.swing.JFrame {
     private void jButtonSalvarEstudanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarEstudanteActionPerformed
         String nome, cpf, telefone, email, turma;
 
-        nome = jTextFieldNomeEstudante.getText();
+        nome = jTextFieldNomeEstudante.getText().toUpperCase();
         cpf = Conversores.conversorCPF(jTextFieldCPF.getText());
         telefone =  jTextFieldTelefone.getText();
         email = jTextFieldEmail.getText();

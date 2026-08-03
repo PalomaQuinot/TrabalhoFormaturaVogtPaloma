@@ -4,6 +4,9 @@
  */
 package view;
 
+import java.awt.Color;
+import javax.swing.BorderFactory;
+
 /**
  *
  * @author paloma
@@ -18,16 +21,25 @@ public class Detalhes extends javax.swing.JFrame {
     public Detalhes() {
     }
 
-    public Detalhes(int id, String nome, String responsavel, String data, String descricao, String investido, String arrecadado) {
+    public Detalhes(int id, String nome, String responsavel, String data, String descricao, String investido, String arrecadado, String lucro, String porcentagem, String cpf, String telefone, String turma, String email) {
         initComponents();
+        
+        
 
         jLabelResponsavel.setText(responsavel);
         jLabelEvento.setText(nome);
         jLabelDataEvento.setText(data);
         jTextAreaDescriçãoEvento.setText(descricao);
-        jLabelInvestido.setText(investido);
-        jLabelArrecadado.setText(arrecadado);
+        jLabelInvestido.setText("R$ " + investido);
+        jLabelArrecadado.setText("R$ " + arrecadado);
         jLabelID.setText(String.valueOf(id));
+        jLabelLucro.setText("R$ " + lucro);
+        jLabelPorcentagem.setText(porcentagem + "%");
+        jLabelCPF.setText(cpf);
+        jLabelTelefone.setText(telefone);
+        jLabelTurma.setText(turma);
+        jLabelEmail.setText(email);
+        
     }
 
     /**
@@ -42,6 +54,7 @@ public class Detalhes extends javax.swing.JFrame {
         jLabel10 = new javax.swing.JLabel();
         jLabelValorInvestido = new javax.swing.JLabel();
         jButtonCancelarMeta = new javax.swing.JButton();
+        jLabelResponsavel3 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
@@ -63,12 +76,16 @@ public class Detalhes extends javax.swing.JFrame {
         jLabelPorcentagem = new javax.swing.JLabel();
         jLabelLucro = new javax.swing.JLabel();
         jLabelArrecadado = new javax.swing.JLabel();
-        jButtonCancelarMeta1 = new javax.swing.JButton();
+        jButtonFechar = new javax.swing.JButton();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
         jLabel24 = new javax.swing.JLabel();
         jLabel25 = new javax.swing.JLabel();
+        jLabelTurma = new javax.swing.JLabel();
+        jLabelCPF = new javax.swing.JLabel();
+        jLabelTelefone = new javax.swing.JLabel();
+        jLabelEmail = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -84,6 +101,10 @@ public class Detalhes extends javax.swing.JFrame {
         jButtonCancelarMeta.setText("CANCELAR");
         jButtonCancelarMeta.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButtonCancelarMeta.addActionListener(this::jButtonCancelarMetaActionPerformed);
+
+        jLabelResponsavel3.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        jLabelResponsavel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelResponsavel3.setText("jLabel13");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Detalhes");
@@ -130,21 +151,21 @@ public class Detalhes extends javax.swing.JFrame {
         jLabel1.setBackground(new java.awt.Color(255, 255, 255));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Detalhes do Evento");
+        jLabel1.setText("Detalhes");
 
         jScrollPane1.setBorder(null);
         jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
         jTextAreaDescriçãoEvento.setEditable(false);
-        jTextAreaDescriçãoEvento.setBackground(new java.awt.Color(0, 0, 51));
+        jTextAreaDescriçãoEvento.setBackground(new java.awt.Color(255, 255, 255));
         jTextAreaDescriçãoEvento.setColumns(20);
-        jTextAreaDescriçãoEvento.setForeground(new java.awt.Color(255, 255, 255));
+        jTextAreaDescriçãoEvento.setForeground(new java.awt.Color(0, 0, 51));
         jTextAreaDescriçãoEvento.setLineWrap(true);
-        jTextAreaDescriçãoEvento.setRows(5);
+        jTextAreaDescriçãoEvento.setRows(4);
         jTextAreaDescriçãoEvento.setText("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehe");
         jTextAreaDescriçãoEvento.setWrapStyleWord(true);
         jTextAreaDescriçãoEvento.setAutoscrolls(false);
-        jTextAreaDescriçãoEvento.setBorder(null);
+        jTextAreaDescriçãoEvento.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102)));
         jTextAreaDescriçãoEvento.setCaretColor(new java.awt.Color(0, 0, 51));
         jTextAreaDescriçãoEvento.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
@@ -181,12 +202,12 @@ public class Detalhes extends javax.swing.JFrame {
         jLabelArrecadado.setForeground(new java.awt.Color(255, 255, 255));
         jLabelArrecadado.setText("jLabel13");
 
-        jButtonCancelarMeta1.setBackground(new java.awt.Color(204, 204, 204));
-        jButtonCancelarMeta1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButtonCancelarMeta1.setForeground(new java.awt.Color(0, 0, 51));
-        jButtonCancelarMeta1.setText("FECHAR");
-        jButtonCancelarMeta1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButtonCancelarMeta1.addActionListener(this::jButtonCancelarMeta1ActionPerformed);
+        jButtonFechar.setBackground(new java.awt.Color(204, 204, 204));
+        jButtonFechar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jButtonFechar.setForeground(new java.awt.Color(0, 0, 51));
+        jButtonFechar.setText("FECHAR");
+        jButtonFechar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonFechar.addActionListener(this::jButtonFecharActionPerformed);
 
         jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(255, 255, 255));
@@ -207,6 +228,23 @@ public class Detalhes extends javax.swing.JFrame {
         jLabel25.setForeground(new java.awt.Color(255, 255, 255));
         jLabel25.setText("E-mail:");
 
+        jLabelTurma.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        jLabelTurma.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelTurma.setText("jLabel13");
+
+        jLabelCPF.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        jLabelCPF.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelCPF.setText("jLabel13");
+
+        jLabelTelefone.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        jLabelTelefone.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelTelefone.setText("jLabel13");
+
+        jLabelEmail.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        jLabelEmail.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelEmail.setText("jLabel13");
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/img/information.png"))); // NOI18N
         jLabel2.setText("icon");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -214,65 +252,72 @@ public class Detalhes extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jLabelPorcentagem))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabelLucro)
-                                            .addComponent(jLabelArrecadado)
-                                            .addComponent(jLabelInvestido))))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButtonCancelarMeta1))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
-                                .addComponent(jLabel1)))
-                        .addGap(37, 37, 37))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(8, 8, 8)
+                        .addGap(41, 41, 41)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelPorcentagem))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelEvento))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelResponsavel))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabelDataEvento)
-                                            .addComponent(jLabelResponsavel)
-                                            .addComponent(jLabelEvento))))
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel21)
+                                        .addGap(5, 5, 5)
+                                        .addComponent(jLabelCPF))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel23)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabelTurma)))
+                                .addGap(18, 18, 18)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jLabelID))
+                                        .addComponent(jLabel25)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabelEmail))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGap(167, 167, 167)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
+                                        .addComponent(jLabel24)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jLabelTelefone))))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelID))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelDataEvento))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelInvestido))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelArrecadado))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabelLucro)
+                                .addGap(86, 86, 86)
+                                .addComponent(jButtonFechar))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 379, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(30, 30, 30)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel1)))
+                .addContainerGap(41, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel1Layout.createSequentialGroup()
                     .addGap(71, 71, 71)
@@ -285,21 +330,20 @@ public class Detalhes extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(46, 46, 46)
-                        .addComponent(jLabel1)
-                        .addGap(36, 36, 36))
+                        .addComponent(jLabel2)
+                        .addGap(26, 26, 26))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel2)
-                        .addGap(55, 55, 55)))
-                .addGap(6, 6, 6)
+                        .addComponent(jLabel1)
+                        .addGap(34, 34, 34)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabelID)
                     .addComponent(jLabel12))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11)
                     .addComponent(jLabelDataEvento))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel14)
                     .addComponent(jLabelEvento))
@@ -307,19 +351,23 @@ public class Detalhes extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel13)
                     .addComponent(jLabelResponsavel))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel21)
                     .addComponent(jLabel24)
-                    .addComponent(jLabel21, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabelCPF)
+                    .addComponent(jLabelTelefone))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel23)
                     .addComponent(jLabel25)
-                    .addComponent(jLabel23))
-                .addGap(14, 14, 14)
+                    .addComponent(jLabelTurma)
+                    .addComponent(jLabelEmail))
+                .addGap(18, 18, 18)
                 .addComponent(jLabel15)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel17)
                     .addComponent(jLabelInvestido))
@@ -337,22 +385,22 @@ public class Detalhes extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel18)
                             .addComponent(jLabelPorcentagem))
-                        .addGap(41, 41, 41))
+                        .addGap(47, 47, 47))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jButtonCancelarMeta1, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(40, 40, 40))))
+                        .addComponent(jButtonFechar, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(46, 46, 46))))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel1Layout.createSequentialGroup()
                     .addGap(258, 258, 258)
                     .addComponent(jLabel22)
-                    .addContainerGap(315, Short.MAX_VALUE)))
+                    .addContainerGap(364, Short.MAX_VALUE)))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -368,16 +416,14 @@ public class Detalhes extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextAreaDescriçãoEventoAncestorAdded
 
     private void jButtonCancelarMetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarMetaActionPerformed
-        Principal abrirPrincipal = new Principal();
-        abrirPrincipal.setVisible(true);
-        this.dispose();
+
     }//GEN-LAST:event_jButtonCancelarMetaActionPerformed
 
-    private void jButtonCancelarMeta1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarMeta1ActionPerformed
+    private void jButtonFecharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFecharActionPerformed
         Principal abrirPrincipal = new Principal();
         abrirPrincipal.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jButtonCancelarMeta1ActionPerformed
+    }//GEN-LAST:event_jButtonFecharActionPerformed
 
     /**
      * @param args the command line arguments
@@ -406,7 +452,7 @@ public class Detalhes extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonCancelarMeta;
-    private javax.swing.JButton jButtonCancelarMeta1;
+    private javax.swing.JButton jButtonFechar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -425,13 +471,18 @@ public class Detalhes extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabelArrecadado;
+    private javax.swing.JLabel jLabelCPF;
     private javax.swing.JLabel jLabelDataEvento;
+    private javax.swing.JLabel jLabelEmail;
     private javax.swing.JLabel jLabelEvento;
     private javax.swing.JLabel jLabelID;
     private javax.swing.JLabel jLabelInvestido;
     private javax.swing.JLabel jLabelLucro;
     private javax.swing.JLabel jLabelPorcentagem;
     private javax.swing.JLabel jLabelResponsavel;
+    private javax.swing.JLabel jLabelResponsavel3;
+    private javax.swing.JLabel jLabelTelefone;
+    private javax.swing.JLabel jLabelTurma;
     private javax.swing.JLabel jLabelValorInvestido;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
