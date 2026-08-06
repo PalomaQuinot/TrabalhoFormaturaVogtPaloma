@@ -690,13 +690,13 @@
                         </Property>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                           <Table columnCount="8" rowCount="4">
-                            <Column editable="true" title="ID" type="java.lang.Object"/>
-                            <Column editable="true" title="Data" type="java.lang.Object"/>
-                            <Column editable="true" title="Evento" type="java.lang.Object"/>
-                            <Column editable="true" title="Respons&#xe1;vel" type="java.lang.Object"/>
-                            <Column editable="true" title="Investido (R$)" type="java.lang.Object"/>
-                            <Column editable="true" title="Arrecadado (R$)" type="java.lang.Object"/>
-                            <Column editable="true" title="Lucro (R$)" type="java.lang.Object"/>
+                            <Column editable="false" title="ID" type="java.lang.Object"/>
+                            <Column editable="false" title="Data" type="java.lang.Object"/>
+                            <Column editable="false" title="Evento" type="java.lang.Object"/>
+                            <Column editable="false" title="Respons&#xe1;vel" type="java.lang.Object"/>
+                            <Column editable="false" title="Investido (R$)" type="java.lang.Object"/>
+                            <Column editable="false" title="Arrecadado (R$)" type="java.lang.Object"/>
+                            <Column editable="false" title="Lucro (R$)" type="java.lang.Object"/>
                             <Column editable="false" title="% da meta" type="java.lang.Object"/>
                           </Table>
                         </Property>
@@ -749,16 +749,16 @@
                           <Color id="Hand Cursor"/>
                         </Property>
                         <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="33" red="ff" type="rgb"/>
+                          <Color blue="ff" green="99" red="66" type="rgb"/>
                         </Property>
                         <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="66" green="66" red="ff" type="rgb"/>
+                          <Color blue="ff" green="cc" red="99" type="rgb"/>
                         </Property>
                         <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="ff" green="33" red="0" type="rgb"/>
+                          <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
                         <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
-                          <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
+                          <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                         </Property>
                       </Properties>
                     </Component>

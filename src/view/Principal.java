@@ -56,6 +56,11 @@ public class Principal extends javax.swing.JFrame {
         }
     }
 
+    public static int getlistaEventosLastId() {
+        int id = listaEventos.getLast().getId();
+        return id;
+    }
+
     private static double meta = 0;
 
     public static void setMeta(double meta) {
@@ -111,7 +116,6 @@ public class Principal extends javax.swing.JFrame {
         initComponents();
 
         String textoMeta = Conversores.formatarDouble(meta, 2);
-        // Coloca o texto no JLabel (Troque 'jLabelMeta' pelo nome da sua variável)
         jLabelMeta.setText("R$ " + textoMeta);
 
         String textoInvestido = Conversores.formatarDouble(investido, 2);
@@ -153,9 +157,9 @@ public class Principal extends javax.swing.JFrame {
         model.addColumn("Data");
         model.addColumn("Evento");
         model.addColumn("Responsável");
-        model.addColumn("Investido");
-        model.addColumn("Arrecadado");
-        model.addColumn("Lucro");
+        model.addColumn("Investido (R$)");
+        model.addColumn("Arrecadado (R$)");
+        model.addColumn("Lucro (R$)");
         model.addColumn("% da meta");
         jTableEventos.setModel(model);
         for (Evento evento : listaEventos) {
@@ -534,7 +538,7 @@ public class Principal extends javax.swing.JFrame {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                true, true, true, true, true, true, true, false
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -543,9 +547,10 @@ public class Principal extends javax.swing.JFrame {
         });
         jTableEventos.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_NEXT_COLUMN);
         jTableEventos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jTableEventos.setGridColor(new java.awt.Color(255, 51, 0));
-        jTableEventos.setSelectionBackground(new java.awt.Color(255, 102, 102));
-        jTableEventos.setSelectionForeground(new java.awt.Color(0, 51, 255));
+        jTableEventos.setGridColor(new java.awt.Color(102, 153, 255));
+        jTableEventos.setSelectionBackground(new java.awt.Color(153, 204, 255));
+        jTableEventos.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        jTableEventos.getTableHeader().setReorderingAllowed(false);
         jScrollPane3.setViewportView(jTableEventos);
         if (jTableEventos.getColumnModel().getColumnCount() > 0) {
             jTableEventos.getColumnModel().getColumn(0).setMinWidth(40);
@@ -711,7 +716,9 @@ public class Principal extends javax.swing.JFrame {
             CadastroEvento novoEvento = new CadastroEvento();
             novoEvento.setVisible(true);
             this.dispose();
-        } else Avisos.avisoNenhumEstudanteCadastrado();
+        } else {
+            Avisos.avisoNenhumEstudanteCadastrado();
+        }
 
     }//GEN-LAST:event_jButtonCadastrarEventoActionPerformed
 
@@ -727,7 +734,7 @@ public class Principal extends javax.swing.JFrame {
             for (Evento evento : listaEventos) {
                 if (evento.getId() == id) {
                     //DoubleInvestido = Principal.lucro;
-                    
+
                     nome = evento.getNome();
                     responsavel = evento.getEstudante().getNome();
                     descricao = evento.getDescricao();
@@ -738,12 +745,12 @@ public class Principal extends javax.swing.JFrame {
 
                     DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                     data = evento.getData().format(formatador);
-                    
+
                     cpf = Conversores.conversorCPF(evento.getEstudante().getCpf());
                     telefone = Conversores.conversorTelefone(evento.getEstudante().getTelefone());
                     turma = evento.getEstudante().getTurma();
                     email = evento.getEstudante().getEmail();
-                    
+
                     break;
                 }
             }
@@ -781,7 +788,7 @@ public class Principal extends javax.swing.JFrame {
             evento.setVisible(true);
             this.dispose();
         } else {
-           Avisos.editarEvento();
+            Avisos.editarEvento();
         }
     }//GEN-LAST:event_jButtonEditarEventoActionPerformed
 
@@ -790,18 +797,45 @@ public class Principal extends javax.swing.JFrame {
 
         if (linhaSelecionada >= 0) {
 
-            
             int excluir = Avisos.confirmarExclusao();
 
-            System.out.println(excluir);
-
+            //System.out.println(excluir);
             if (excluir == 0) {
+                int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
 
                 // obtém o modelo da tabela (que contém os dados reais)
                 javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTableEventos.getModel();
 
                 //remove a linha do modelo baseando-se no índice
                 modelo.removeRow(linhaSelecionada);
+
+                editValores(id);
+                setValores(0, 0);
+
+                listaEventos.removeIf(evento -> evento.getId() == id);
+
+                System.out.println("id: " + id);
+                System.out.println("investido: " + Principal.investido);
+                System.out.println("arrecadado: " + Principal.arrecadado);
+                System.out.println("lucro: " + Principal.lucro);
+
+                String textoInvestido = Conversores.formatarDouble(investido, 2);
+                jLabelValorInvestido.setText("R$ " + textoInvestido);
+
+                String textoArrecadado = Conversores.formatarDouble(arrecadado, 2);
+                jLabelValorArrecadado.setText("R$ " + textoArrecadado);
+
+                String textoLucro = Conversores.formatarDouble(lucro, 2);
+                jLabelLucro.setText("R$ " + textoLucro);
+
+                definirProgressBar();
+
+                String textoPorcentagem = String.valueOf(porcentagem);
+                jLabelPorcentagem.setText(textoPorcentagem + "%");
+
+                int progressBar = (int) porcentagem;
+                jProgressBarMeta.setValue(progressBar);
+
             }
 
         } else {

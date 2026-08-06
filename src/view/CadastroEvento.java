@@ -56,6 +56,7 @@ public class CadastroEvento extends javax.swing.JFrame {
         jTextFieldValorArrecadado.setText(arrecadado);
         idEventoExistente = id;
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -402,7 +403,7 @@ public class CadastroEvento extends javax.swing.JFrame {
         String nomeEvento, descricao;
         double valorInvestido, valorArrecadado;
         String responsavelNome;
-        Estudante responsavel=null;
+        Estudante responsavel = null;
         LocalDate dataAtual = ZonedDateTime.now(ZoneId.of("America/Sao_Paulo")).toLocalDate(); //Pega a data atual no Brasil
         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy"); //Formato Data, será usado depois pra converção da String em LocalDate
 
@@ -411,7 +412,7 @@ public class CadastroEvento extends javax.swing.JFrame {
         responsavelNome = (String) jComboBoxResponsavel.getSelectedItem();
         for (Estudante estudante : listaEstudantes) {
             if (estudante.getNome().equals(responsavelNome)) {
-                responsavel=estudante;
+                responsavel = estudante;
             }
         }
         descricao = jTextAreaDescricao.getText();
@@ -428,8 +429,7 @@ public class CadastroEvento extends javax.swing.JFrame {
                 //Verifica se os valores inseridos seguem um padrão válido (se for inválido o metodo retorna -1.0)
                 if (valorInvestido == -1.0 || valorArrecadado == -1.0) {
                     Avisos.avisoValorInvalido();
-                }
-                //Verifica se o valor é positivo ou nulo (se for negativo o metodo retorna -2.0)
+                } //Verifica se o valor é positivo ou nulo (se for negativo o metodo retorna -2.0)
                 else if (valorInvestido == -2.0 || valorArrecadado == -2.0) {
                     Avisos.avisoValorNegativo();
                 } else {
@@ -441,25 +441,32 @@ public class CadastroEvento extends javax.swing.JFrame {
                             //Se tudo for validado chega nessa parte
                             if (idEventoExistente > 0) {
                                 Principal.editValores(idEventoExistente);
-                                
+
                                 Evento evento = new Evento(nomeEvento, descricao, responsavel, idEventoExistente, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
                                 System.out.println(evento.toString());
 
                                 Principal.editarListaEventos(evento);
-                                
+
                                 Principal.setValores(valorInvestido, valorArrecadado);
 
                                 Principal abrirPrincipal = new Principal();
                                 abrirPrincipal.setVisible(true);
 
                                 this.dispose(); //Fecha a tela
-                            }else {
-                                this.idNovoEvento++; //Incrementa ao id do evento
+                            } else {
+                                if (Principal.getlistaEventosSize() > 0) {
+                                    
+                                    int id = Principal.getlistaEventosLastId();
+                                    
+                                    this.idNovoEvento = id + 1;
+                                }
+                                else this.idNovoEvento++; //Incrementa ao id do evento
+                                
                                 Evento evento = new Evento(nomeEvento, descricao, responsavel, idNovoEvento, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
                                 System.out.println(evento.toString());
 
                                 Principal.registrarEmListaEventos(evento); //Metodo que salva o objeto evento em uma lista na tela Principal
-                                
+
                                 Principal.setValores(valorInvestido, valorArrecadado);
 
                                 Principal abrirPrincipal = new Principal();
@@ -478,11 +485,11 @@ public class CadastroEvento extends javax.swing.JFrame {
             } else {
                 Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida for futura
             }
-        } else
+        } else {
             Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida não seguir um padrão válido
-    
+        }
     }//GEN-LAST:event_jButtonSalvarEventoActionPerformed
-                                         
+
     /**
      * @param args the command line arguments
      */

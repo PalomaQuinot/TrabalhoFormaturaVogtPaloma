@@ -19,9 +19,7 @@ public class Avisos {
     public static void avisoValorInvalido() {
         JOptionPane.showMessageDialog(null,"O valor deve ser numérico", "Valor Inválido", 0);
     }
-    public static void avisoNenhumEstudanteCadastrado() {
-        JOptionPane.showMessageDialog(null,"Cadastre um estudante antes", "Nenhum Estudante Cadastrado", 0);
-    }
+  
 
     //Avisos Tela Cadastro Estudante
     public static void avisoNomeEstudanteCaracteres() {
@@ -39,6 +37,9 @@ public class Avisos {
     
     
     //Avisos Tela Principal
+     public static void avisoNenhumEstudanteCadastrado() {
+        JOptionPane.showMessageDialog(null,"Por favor, cadastre um estudante para realizar o cadastro de evento", "Nenhum Estudante Cadastrado", 1);
+    }
     public static int confirmarExclusao() {
         int excluir = JOptionPane.showConfirmDialog(null, "Deseja confirmar a exclusão do evento?", "Confirmação", 0);
         return excluir;

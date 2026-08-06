@@ -87,4 +87,6 @@ public class Verificadores {
         return matcher.matches(); //Retorna um valor booleano indicando se a String data segue os padrões definidos pelo regex
 
     }
+    
+    
 }
