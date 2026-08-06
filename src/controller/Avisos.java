@@ -53,4 +53,7 @@ public class Avisos {
     public static void excluirEvento() {
         JOptionPane.showMessageDialog(null, "Por favor, selecione um evento para excluir");
     }
+    public static void estudanteCadastradoSucesso() {
+        JOptionPane.showMessageDialog(null,"Estudante cadastrado com sucesso!", "", 1);
+    }
 }

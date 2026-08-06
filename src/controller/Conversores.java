@@ -76,6 +76,7 @@ public class Conversores {
         return formatoFracao.format(valor);
     }
     
+    
     /*
         Regex utilizado: ^(?:\(\d{2}\)|\d{2}) ?(?:9\d{4}|\d{4})-?\d{4}$
    

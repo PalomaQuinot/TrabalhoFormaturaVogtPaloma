@@ -108,11 +108,13 @@ public class Principal extends javax.swing.JFrame {
                 Principal.porcentagem = 0;
             }
         } else {
-            Principal.porcentagem = ((Principal.lucro * 100) / Principal.meta);
+
+            Principal.porcentagem = (Principal.lucro * 100) / Principal.meta;
         }
     }
 
     public Principal() {
+
         initComponents();
 
         String textoMeta = Conversores.formatarDouble(meta, 2);
@@ -129,7 +131,7 @@ public class Principal extends javax.swing.JFrame {
 
         definirProgressBar();
 
-        String textoPorcentagem = String.valueOf(porcentagem);
+        String textoPorcentagem = Conversores.formatarDouble(porcentagem, 2);
         jLabelPorcentagem.setText(textoPorcentagem + "%");
 
         int progressBar = (int) porcentagem;
@@ -152,7 +154,13 @@ public class Principal extends javax.swing.JFrame {
         // Atualiza o visual da tabela imediatamente na tela
         jTableEventos.repaint();
 
-        DefaultTableModel model = new DefaultTableModel();
+        DefaultTableModel model = new DefaultTableModel() {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
         model.addColumn("ID");
         model.addColumn("Data");
         model.addColumn("Evento");
@@ -175,11 +183,15 @@ public class Principal extends javax.swing.JFrame {
                     investido = Conversores.formatarDouble(investidoDouble, 2),
                     arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2),
                     lucro = Conversores.formatarDouble(lucroDouble, 2),
-                    porcentagemMeta = Conversores.formatarDouble(porcentagemMetaDouble, 2);
+                    porcentagemMeta = "100";
+
+            if (meta > 0) {
+                porcentagemMeta = Conversores.formatarDouble(porcentagemMetaDouble, 2);
+            }
 
             System.out.println(id + " " + data + " " + nomeEvento + " " + nomeEstudante + " " + investido + " " + arrecadado + " " + lucro + " " + porcentagemMeta);
 
-            model.addRow(new Object[]{id, data, nomeEvento, nomeEstudante, investido, arrecadado, lucro, porcentagemMeta});
+            model.addRow(new Object[]{id, data, nomeEvento, nomeEstudante, investido, arrecadado, lucro, porcentagemMeta + "%"});
         }
 
         //Atualiza valores do cabeçalho
