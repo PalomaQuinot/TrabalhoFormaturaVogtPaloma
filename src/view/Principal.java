@@ -867,7 +867,33 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabelDefinirMetaMouseClicked
 
     private void jLabelGerarRelatorioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelGerarRelatorioMouseClicked
+        String nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem;
+        int id;
+        double lucroDouble, porcentagemMetaDouble, arrecadadoDouble, investidoDouble;
 
+        if (!listaEventos.isEmpty()) {
+            for (Evento evento : listaEventos) {
+                id = evento.getId();
+                nome = evento.getNome();
+                responsavel = evento.getEstudante().getNome();
+                descricao = evento.getDescricao();
+                arrecadadoDouble = evento.getArrecadado();
+                investidoDouble = evento.getInvestido();
+                investido = Conversores.formatarDouble(investidoDouble, 2).replace(".", ",");
+                arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2).replace(".", ",");
+
+                lucroDouble = arrecadadoDouble - investidoDouble;
+                porcentagemMetaDouble = (lucroDouble * 100.0) / meta;
+                lucro = Conversores.formatarDouble(lucroDouble, 2);
+                porcentagem = Conversores.formatarDouble(porcentagemMetaDouble, 2);
+
+                DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                data = evento.getData().format(formatador);
+
+                Relatorio.gerarRelatorio(nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem, id);
+
+            }
+        }
     }//GEN-LAST:event_jLabelGerarRelatorioMouseClicked
 
     private void jLabelSobreMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelSobreMouseClicked

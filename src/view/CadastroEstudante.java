@@ -361,7 +361,7 @@ public class CadastroEstudante extends javax.swing.JFrame {
                         Principal abrirPrincipal = new Principal();
                         abrirPrincipal.setVisible(true);
                         
-                         Avisos.estudanteCadastradoSucesso();
+                        Avisos.estudanteCadastradoSucesso();
 
                         this.dispose();
                     } else Avisos.avisoEmailInvalido();

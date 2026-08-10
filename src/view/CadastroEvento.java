@@ -409,11 +409,18 @@ public class CadastroEvento extends javax.swing.JFrame {
 
         //Atribui os valores às variáveis
         nomeEvento = jTextFieldNomeEvento.getText().toUpperCase();
-        responsavelNome = (String) jComboBoxResponsavel.getSelectedItem();
-        for (Estudante estudante : listaEstudantes) {
-            if (estudante.getNome().equals(responsavelNome)) {
-                responsavel = estudante;
-            }
+
+        /*if (jComboBoxResponsavel.getSelectedIndex() == 0) {
+            CadastroEstudante cadastro = new CadastroEstudante();
+            cadastro.setVisible(true);
+        } else {*/
+
+            responsavelNome = (String) jComboBoxResponsavel.getSelectedItem();
+            for (Estudante estudante : listaEstudantes) {
+                if (estudante.getNome().equals(responsavelNome)) {
+                    responsavel = estudante;
+                }
+            
         }
         descricao = jTextAreaDescricao.getText();
         valorInvestido = Conversores.conversorDinheiro(jTextFieldValorInvestido.getText()); //Usa o metodo que converte String pra double e ja verifica se o valor é válido seguindo padrão definido
@@ -455,13 +462,13 @@ public class CadastroEvento extends javax.swing.JFrame {
                                 this.dispose(); //Fecha a tela
                             } else {
                                 if (Principal.getlistaEventosSize() > 0) {
-                                    
+
                                     int id = Principal.getlistaEventosLastId();
-                                    
+
                                     this.idNovoEvento = id + 1;
+                                } else {
+                                    this.idNovoEvento++; //Incrementa ao id do evento
                                 }
-                                else this.idNovoEvento++; //Incrementa ao id do evento
-                                
                                 Evento evento = new Evento(nomeEvento, descricao, responsavel, idNovoEvento, valorInvestido, valorArrecadado, data); //Cria um objeto Evento
                                 System.out.println(evento.toString());
 
@@ -492,11 +499,11 @@ public class CadastroEvento extends javax.swing.JFrame {
 
     /**
      * @param args the command line arguments
-     
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+     *
+     * public static void main(String args[]) { /* Set the Nimbus look and feel
+     */
+    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          
         try {
