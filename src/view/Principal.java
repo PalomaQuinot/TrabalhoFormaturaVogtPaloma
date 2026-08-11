@@ -732,6 +732,7 @@ public class Principal extends javax.swing.JFrame {
             Avisos.avisoNenhumEstudanteCadastrado();
         }
 
+
     }//GEN-LAST:event_jButtonCadastrarEventoActionPerformed
 
     private void jButtonDetalhesEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDetalhesEventoActionPerformed
@@ -741,19 +742,32 @@ public class Principal extends javax.swing.JFrame {
             String nome = "", responsavel = "", data = "", descricao = "", investido = "", arrecadado = "", lucro = "", porcentagem = "";
             String cpf = "", turma = "", telefone = "", email = "";
             int id = (int) jTableEventos.getValueAt(linhaSelecionada, 0);
-            //double DoubleInvestido, DoubleArrecadado, DoubleLucro;
+            double investidoDouble, arrecadadoDouble, lucroDouble, porcentagemDouble;
 
             for (Evento evento : listaEventos) {
                 if (evento.getId() == id) {
-                    //DoubleInvestido = Principal.lucro;
-
+                    id = evento.getId();
                     nome = evento.getNome();
                     responsavel = evento.getEstudante().getNome();
                     descricao = evento.getDescricao();
-                    investido = Conversores.formatarDouble(evento.getInvestido(), 2).replace(".", ",");
-                    arrecadado = Conversores.formatarDouble(evento.getArrecadado(), 2).replace(".", ",");
-                    lucro = Conversores.formatarDouble(Principal.lucro, 2);
-                    porcentagem = String.valueOf(Principal.porcentagem);
+                    arrecadadoDouble = evento.getArrecadado();
+                    investidoDouble = evento.getInvestido();
+                    investido = Conversores.formatarDouble(investidoDouble, 2).replace(".", ",");
+                    arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2).replace(".", ",");
+
+                    lucroDouble = arrecadadoDouble - investidoDouble;
+                    if (meta == 0) {
+                        if (lucroDouble > 0) {
+                            porcentagemDouble = 100;
+                        } else {
+                            porcentagemDouble = 0;
+                        }
+                    } else {
+
+                        porcentagemDouble = (lucroDouble * 100) / meta;
+                    }
+                    lucro = Conversores.formatarDouble(lucroDouble, 2);
+                    porcentagem = Conversores.formatarDouble(porcentagemDouble, 2);
 
                     DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                     data = evento.getData().format(formatador);
@@ -867,7 +881,7 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabelDefinirMetaMouseClicked
 
     private void jLabelGerarRelatorioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelGerarRelatorioMouseClicked
-        String nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem;
+        String nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem, relatorio = "";
         int id;
         double lucroDouble, porcentagemMetaDouble, arrecadadoDouble, investidoDouble;
 
@@ -883,14 +897,33 @@ public class Principal extends javax.swing.JFrame {
                 arrecadado = Conversores.formatarDouble(arrecadadoDouble, 2).replace(".", ",");
 
                 lucroDouble = arrecadadoDouble - investidoDouble;
-                porcentagemMetaDouble = (lucroDouble * 100.0) / meta;
+                if (meta == 0) {
+                        if (lucroDouble > 0) {
+                            porcentagemMetaDouble = 100;
+                        } else {
+                            porcentagemMetaDouble = 0;
+                        }
+                    } else {
+
+                        porcentagemMetaDouble = (lucroDouble * 100) / meta;
+                    }
                 lucro = Conversores.formatarDouble(lucroDouble, 2);
                 porcentagem = Conversores.formatarDouble(porcentagemMetaDouble, 2);
 
                 DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                 data = evento.getData().format(formatador);
 
-                Relatorio.gerarRelatorio(nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem, id);
+                relatorio = relatorio + "Nome Evento: " + nome
+                        + "\nID: " + id
+                        + "\nResponsável: " + responsavel
+                        + "\nData: " + data
+                        + "\nDescrição: " + descricao
+                        + "\nInvestido: R$" + investido
+                        + "\nArrecadado: R$" + arrecadado
+                        + "\nLucro: R$" + lucro
+                        + "\nPorcentagem Meta: " + porcentagem + "%\n\n";
+
+                Relatorio.gerarArquivo(relatorio);
 
             }
         }

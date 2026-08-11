@@ -8,9 +8,10 @@ import controller.*;
 import model.Estudante;
 
 public class CadastroEstudante extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroEstudante.class.getName());
 
+    ;
     /**
      * Creates new form CadastroEstudante
      */
@@ -346,11 +347,11 @@ public class CadastroEstudante extends javax.swing.JFrame {
 
         nome = jTextFieldNomeEstudante.getText().toUpperCase();
         cpf = Conversores.conversorCPF(jTextFieldCPF.getText());
-        telefone =  jTextFieldTelefone.getText();
+        telefone = jTextFieldTelefone.getText();
         email = jTextFieldEmail.getText();
-        turma = (String)jComboBoxTurmas.getItemAt(0);
+        turma = (String) jComboBoxTurmas.getItemAt(0);
 
-        if (nome.length()>0 && nome.length()<=50) {
+        if (nome.length() > 0 && nome.length() <= 50) {
             if (Verificadores.validarCPF(cpf)) {
                 if (Verificadores.verificadorTelefone(telefone)) {
                     if (Verificadores.verificadorEmail(email)) {
@@ -358,25 +359,33 @@ public class CadastroEstudante extends javax.swing.JFrame {
                         System.out.println(estudante.toString());
 
                         Principal.registrarEmListaEstudantes(estudante);
-                        Principal abrirPrincipal = new Principal();
-                        abrirPrincipal.setVisible(true);
-                        
+
+                        Principal principal = new Principal();
+                        principal.setVisible(true);
+
                         Avisos.estudanteCadastradoSucesso();
 
                         this.dispose();
-                    } else Avisos.avisoEmailInvalido();
-                } else Avisos.avisoTelefoneInvalido();
-            } else Avisos.avisoCpfInvalido();
-        } else Avisos.avisoNomeEstudanteCaracteres();
+                    } else {
+                        Avisos.avisoEmailInvalido();
+                    }
+                } else {
+                    Avisos.avisoTelefoneInvalido();
+                }
+            } else {
+                Avisos.avisoCpfInvalido();
+            }
+        } else
+            Avisos.avisoNomeEstudanteCaracteres();
     }//GEN-LAST:event_jButtonSalvarEstudanteActionPerformed
 
     /**
      * @param args the command line arguments
-     
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+     *
+     * public static void main(String args[]) { /* Set the Nimbus look and feel
+     */
+    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          
         try {

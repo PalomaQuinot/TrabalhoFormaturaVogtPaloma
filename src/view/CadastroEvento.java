@@ -199,6 +199,13 @@ public class CadastroEvento extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(0, 0, 51));
 
         jComboBoxResponsavel.setBackground(new java.awt.Color(40, 40, 40));
+        jComboBoxResponsavel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "(Adicionar Estudante)" }));
+        jComboBoxResponsavel.setSelectedIndex(-1);
+        jComboBoxResponsavel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jComboBoxResponsavelMouseClicked(evt);
+            }
+        });
         jComboBoxResponsavel.addActionListener(this::jComboBoxResponsavelActionPerformed);
 
         jPanel5.setBackground(new java.awt.Color(0, 0, 51));
@@ -374,7 +381,7 @@ public class CadastroEvento extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jComboBoxResponsavelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxResponsavelActionPerformed
-        // TODO add your handling code here:
+     
     }//GEN-LAST:event_jComboBoxResponsavelActionPerformed
 
     private void jTextFieldNomeEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNomeEventoActionPerformed
@@ -409,11 +416,6 @@ public class CadastroEvento extends javax.swing.JFrame {
 
         //Atribui os valores às variáveis
         nomeEvento = jTextFieldNomeEvento.getText().toUpperCase();
-
-        /*if (jComboBoxResponsavel.getSelectedIndex() == 0) {
-            CadastroEstudante cadastro = new CadastroEstudante();
-            cadastro.setVisible(true);
-        } else {*/
 
             responsavelNome = (String) jComboBoxResponsavel.getSelectedItem();
             for (Estudante estudante : listaEstudantes) {
@@ -496,6 +498,11 @@ public class CadastroEvento extends javax.swing.JFrame {
             Avisos.avisoDataInvalida(); //Emite um aviso se a data inserida não seguir um padrão válido
         }
     }//GEN-LAST:event_jButtonSalvarEventoActionPerformed
+
+    private void jComboBoxResponsavelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jComboBoxResponsavelMouseClicked
+        
+    
+    }//GEN-LAST:event_jComboBoxResponsavelMouseClicked
 
     /**
      * @param args the command line arguments
