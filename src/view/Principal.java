@@ -245,6 +245,9 @@ public class Principal extends javax.swing.JFrame {
         jButtonEditarEvento = new javax.swing.JButton();
         jButtonExcluirEvento = new javax.swing.JButton();
         jButtonDetalhesEvento = new javax.swing.JButton();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu2 = new javax.swing.JMenu();
+        jMenu3 = new javax.swing.JMenu();
 
         jLabelMeta4.setFont(new java.awt.Font("Segoe UI", 0, 40)); // NOI18N
         jLabelMeta4.setForeground(new java.awt.Color(255, 255, 255));
@@ -708,6 +711,16 @@ public class Principal extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jMenuBar1.setBackground(new java.awt.Color(0, 0, 51));
+
+        jMenu2.setText("Definir Meta");
+        jMenuBar1.add(jMenu2);
+
+        jMenu3.setText("Cadastrar Estudante");
+        jMenuBar1.add(jMenu3);
+
+        setJMenuBar(jMenuBar1);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -881,10 +894,14 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabelDefinirMetaMouseClicked
 
     private void jLabelGerarRelatorioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelGerarRelatorioMouseClicked
-        String nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem, relatorio = "";
+        String nome, responsavel, data, descricao, investido, arrecadado, lucro, porcentagem, relatorio;
         int id;
         double lucroDouble, porcentagemMetaDouble, arrecadadoDouble, investidoDouble;
-
+        
+        relatorio = "Relatório Geral:\n\nMeta Total: R$"+Conversores.formatarDouble(Principal.meta, 2)+"\nTotal Investido: R$"+Conversores.formatarDouble(Principal.investido, 2)+
+                "\nTotal Arrecadado: R$"+Conversores.formatarDouble(Principal.arrecadado, 2)+"\nLucro Total: R$"+Conversores.formatarDouble(Principal.lucro, 2)+"\nMeta Atingida: "+Conversores.formatarDouble(Principal.porcentagem, 2)+"%"+
+                "\n\nRelatório de Eventos:\n\n";
+        
         if (!listaEventos.isEmpty()) {
             for (Evento evento : listaEventos) {
                 id = evento.getId();
@@ -926,7 +943,7 @@ public class Principal extends javax.swing.JFrame {
                 Relatorio.gerarArquivo(relatorio);
 
             }
-        }
+        } else Avisos.nenhumEventoCadastradoGerarRelatorio();
     }//GEN-LAST:event_jLabelGerarRelatorioMouseClicked
 
     private void jLabelSobreMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelSobreMouseClicked
@@ -996,6 +1013,9 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelSobre;
     private javax.swing.JLabel jLabelValorArrecadado;
     private javax.swing.JLabel jLabelValorInvestido;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel2;

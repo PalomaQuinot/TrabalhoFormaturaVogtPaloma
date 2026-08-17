@@ -157,15 +157,15 @@ public class Detalhes extends javax.swing.JFrame {
         jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
         jTextAreaDescriçãoEvento.setEditable(false);
-        jTextAreaDescriçãoEvento.setBackground(new java.awt.Color(255, 255, 255));
+        jTextAreaDescriçãoEvento.setBackground(new java.awt.Color(0, 0, 51));
         jTextAreaDescriçãoEvento.setColumns(20);
-        jTextAreaDescriçãoEvento.setForeground(new java.awt.Color(0, 0, 51));
+        jTextAreaDescriçãoEvento.setForeground(new java.awt.Color(255, 255, 255));
         jTextAreaDescriçãoEvento.setLineWrap(true);
         jTextAreaDescriçãoEvento.setRows(4);
         jTextAreaDescriçãoEvento.setText("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehe");
         jTextAreaDescriçãoEvento.setWrapStyleWord(true);
         jTextAreaDescriçãoEvento.setAutoscrolls(false);
-        jTextAreaDescriçãoEvento.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102)));
+        jTextAreaDescriçãoEvento.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         jTextAreaDescriçãoEvento.setCaretColor(new java.awt.Color(0, 0, 51));
         jTextAreaDescriçãoEvento.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
